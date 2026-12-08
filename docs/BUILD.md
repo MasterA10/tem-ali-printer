@@ -11,7 +11,6 @@ npm run build:exe          # all three artifacts, in release/
 npm run build:dashboard    # rebuild public/dashboard.html from src/dashboard/ (build:exe does this too)
 npm run dev:dashboard      # the same, on every save
 node scripts/build-exe.mjs --portable-only   # skip the installer (saves the minute its compression takes)
-npm run publish:r2 -- --dry-run              # show what would be uploaded to the update channel
 ```
 
 Needs Windows 10/11 x64 and Node.js 20 or newer to run the build, and nothing
@@ -28,7 +27,7 @@ Output in `release/`:
 | `ThermalBridge-Setup.exe` | The same file under a stable name, for `/releases/latest/download/` links | 29.0 MB |
 | `ThermalBridge-Portable-<version>.exe` | The app itself; runs from anywhere | 86.7 MB |
 | `SHA256SUMS.txt` | `sha256sum`-format checksums of the above | |
-| `manifest.json` | Update manifest (schema 1, same as Pulsar POS) | |
+| `LICENSE.txt` | MIT license and upstream copyright notice | |
 
 The exe is large because it carries the Node.js runtime (about 80 MB of it).
 The installer compresses it to about a third of that.
@@ -65,7 +64,7 @@ The installer compresses it to about a third of that.
    without a payload, which is `Uninstall.exe` (signed); then with
    `ThermalBridge.exe` packed inside and `Uninstall.exe` embedded, which is
    `ThermalBridge-Setup-<version>.exe` (signed). See [The installer](#the-installer).
-7. **Checksums and manifest.** `SHA256SUMS.txt`, `manifest.json`, and the
+7. **Checksums and release notes.** `SHA256SUMS.txt`, `LICENSE.txt`, and the
    release notes (from `CHANGELOG.md`) in `build/release-notes.md`.
 
 ## Embedded assets
@@ -255,78 +254,25 @@ When set, the build signs both helpers (before they are embedded),
 `ThermalBridge.exe`, the uninstaller and the installer, with SHA-256 digests
 and RFC 3161 timestamps. When absent, the build completes and prints a warning.
 
-The update check accepts an installer only if Windows reports its Authenticode
-signature as `Valid` and the signer's subject contains "XenithPulse". That is
-the same rule as Pulsar's updater, so **until releases are signed, "Check
-for updates" will offer the download page instead of running the installer.**
+The dashboard checks the latest public GitHub Release and provides a manual
+download link. The app does not download or install updates itself. Unsigned
+builds may cause a SmartScreen warning when the installer is opened.
 
 ## Releases and downloads
 
 | | URL |
 |---|---|
-| Public home (open source) | <https://github.com/xenithpulse/xp-thermal-service/releases> |
-| Always the latest installer | <https://github.com/xenithpulse/xp-thermal-service/releases/latest/download/ThermalBridge-Setup.exe> |
-| Update channel and download mirror | <https://updates.xenithpulse.com/thermal-bridge/ThermalBridge-Setup.exe> |
-| Update manifest | <https://updates.xenithpulse.com/thermal-bridge/manifest.json> |
-| Checksums | `…/thermal-bridge/SHA256SUMS.txt` on R2, and on each GitHub release |
-
-GitHub Releases stays the public home. Cloudflare R2, the bucket Pulsar POS
-already publishes to, is the update channel and a faster mirror.
-
-### The update channel (`npm run publish:r2`)
-
-`scripts/publish-r2.mjs` mirrors Pulsar's `installer/build.ps1 -Publish`:
-
-- **rclone**, with the same remote, bucket and domain defaults:
-  `PUBLISH_REMOTE=r2pos`, `PUBLISH_BUCKET=xp-pos-releases`,
-  `PUBLISH_DOMAIN=updates.xenithpulse.com`, `PUBLISH_CHANNEL=stable`.
-- **Credentials stay with rclone**, as for Pulsar: the `[r2pos]` section of
-  `rclone.conf`, or `RCLONE_CONFIG_R2POS_ACCESS_KEY_ID`,
-  `RCLONE_CONFIG_R2POS_SECRET_ACCESS_KEY` and `RCLONE_CONFIG_R2POS_ENDPOINT`
-  (plus `..._TYPE=s3`, `..._PROVIDER=Cloudflare`). The script never reads or
-  prints them, and none are stored in this repository.
-- **A local `.env`** in the repository root (gitignored) is loaded by both
-  `build-exe.mjs` and `publish-r2.mjs`, so the variables above, the signing
-  variables, and `POS_RELEASE_BUCKET` / `POS_RELEASE_DOMAIN` (accepted in place
-  of `PUBLISH_BUCKET` / `PUBLISH_DOMAIN`) can live there. Anything already set
-  in the environment, as in CI, wins over the file.
-- **Only `thermal-bridge/`.** Every key is checked against that prefix before
-  upload. Pulsar's `manifest.json` and `releases/` at the bucket root are never
-  written.
-- **Order and safety, as in Pulsar:** check the remote, refuse to overwrite a
-  published version without `--force`, upload the binaries, then read the live
-  `thermal-bridge/manifest.json`, replace only this channel, and upload it last.
-  It then checks from outside, the way an updater sees it.
-- Versioned exes are cached as immutable; `ThermalBridge-Setup.exe`,
-  `SHA256SUMS.txt` (5 minutes) and `manifest.json` (60 seconds) are not.
-
-The manifest uses Pulsar's schema, plus an optional `portable` entry that
-Pulsar's reader ignores:
-
-```json
-{
-  "schema": 1,
-  "channels": {
-    "stable": {
-      "version": "3.0.1",
-      "url": "https://updates.xenithpulse.com/thermal-bridge/ThermalBridge-Setup-3.0.1.exe",
-      "sha256": "<64 lowercase hex>",
-      "sizeBytes": 24257021,
-      "releasedAt": "2026-10-22T11:36:24Z",
-      "notes": "…",
-      "portable": { "url": "…/ThermalBridge-Portable-3.0.1.exe", "sha256": "…", "sizeBytes": 90873344 }
-    }
-  }
-}
-```
+| Public home and releases | <https://github.com/MasterA10/tem-ali-printer/releases> |
+| Always the latest installer | <https://github.com/MasterA10/tem-ali-printer/releases/latest/download/ThermalBridge-Setup.exe> |
+| Checksums and license | Attached to each GitHub release |
 
 ### The release workflow
 
-`.github/workflows/release.yml` runs on a `v*` tag, on `windows-latest`: install,
+`.github/workflows/release.yml` runs on a `v*` Git tag, on `windows-latest`: install,
 lint, test, check that the tag matches `package.json`, build (signed when the
-certificate secrets exist), create the GitHub Release
-with all artifacts and the CHANGELOG section as notes, then publish the same
-files to R2 when the R2 secrets exist.
+certificate secrets exist), then create the GitHub Release with the installer,
+portable exe, checksum file and license. Users download the installer from
+GitHub and run it themselves.
 
 To release: bump `version` in `package.json` **and** `VERSION` in
 `src/app/identity.ts` (a test and the build both fail if they differ), add a
@@ -347,10 +293,5 @@ does Thermal Bridge.
   Trusted Signing, ideally the same one Pulsar's Authenticode-verified updates
   will use. Then add repository secrets `SIGN_PFX_BASE64` (the `.pfx`,
   base64-encoded) and `SIGN_PFX_PASSWORD`.
-- [ ] **R2 secrets for CI.** Add `RCLONE_CONFIG_R2POS_ACCESS_KEY_ID`,
-  `RCLONE_CONFIG_R2POS_SECRET_ACCESS_KEY` and `RCLONE_CONFIG_R2POS_ENDPOINT`
-  (`https://<account_id>.r2.cloudflarestorage.com`), using an R2 API token
-  scoped to the bucket with Object Read & Write.
-- [ ] **Repository name.** Still `xp-thermal-service`. GitHub redirects old
-  URLs if it is renamed; update `RELEASES_URL` and `GITHUB_LATEST_URL` in
-  `src/app/` afterwards.
+- [ ] **Repository URL.** Update `RELEASES_URL` and `GITHUB_LATEST_URL` in
+  `src/app/` if this public repository's owner or name changes.

@@ -8,10 +8,10 @@
  * both fail if this drifts from package.json.
  */
 
-export const VERSION = '3.0.1';
+export const VERSION = '3.0.2';
 
 export const PRODUCT_NAME = 'Thermal Bridge';
-export const PRODUCT_FULL_NAME = 'Thermal Bridge by XenithPulse';
+export const PRODUCT_FULL_NAME = 'Thermal Bridge by Tem Ali';
 export const TAGLINE = 'Silent receipt printing for web apps';
 export const COMPANY = 'XenithPulse';
 
@@ -34,8 +34,8 @@ export const LEGACY_SERVICE_DISPLAY_NAME = 'XP Thermal Print Service';
 /** HKCU Run value used for "Start with Windows". */
 export const RUN_KEY_VALUE = 'ThermalBridge';
 
-export const RELEASES_URL = 'https://github.com/xenithpulse/xp-thermal-service/releases';
-export const HOMEPAGE_URL = 'https://xenithpulse.com/products/thermal-bridge';
+export const RELEASES_URL = 'https://github.com/MasterA10/tem-ali-printer/releases/latest';
+export const HOMEPAGE_URL = 'https://github.com/MasterA10/tem-ali-printer';
 
 /** The port the service tries first, and the range a client scans for it. */
 export const DEFAULT_PORT = 9100;

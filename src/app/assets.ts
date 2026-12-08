@@ -1,6 +1,6 @@
 /**
- * Static files the service needs at runtime: the dashboard, the icon, the
- * sql.js WebAssembly binary, the example config and the two Windows helpers.
+ * Static files the service needs at runtime: the dashboard, the icons, the
+ * license, the sql.js WebAssembly binary, the example config and Windows helpers.
  *
  * In the single-file exe they are embedded as Node SEA assets. Everywhere else
  * (`npm run dev`, tsc output, the POS's copied install) they are read from the
@@ -35,6 +35,8 @@ export function isSea(): boolean {
 export type AssetName =
   | 'dashboard.html'
   | 'icon.ico'
+  | 'icon.png'
+  | 'license.txt'
   | 'sql-wasm.wasm'
   | 'config.example.json'
   | 'ThermalBridgeTray.exe'
@@ -44,6 +46,8 @@ export type AssetName =
 const SOURCE_PATHS: Record<AssetName, string[]> = {
   'dashboard.html': ['public/dashboard.html'],
   'icon.ico': ['assets/icon.ico', 'public/assets/icon.ico'],
+  'icon.png': ['assets/icon.png', 'public/assets/icon.png'],
+  'license.txt': ['LICENSE'],
   'sql-wasm.wasm': ['node_modules/sql.js/dist/sql-wasm.wasm'],
   'config.example.json': ['config.example.json'],
   'ThermalBridgeTray.exe': ['build/helpers/ThermalBridgeTray.exe'],

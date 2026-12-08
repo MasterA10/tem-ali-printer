@@ -360,7 +360,8 @@ export class ApiServer {
     if (
       req.path === '/health' || req.path === '/api/health' ||
       req.path === '/dashboard' || req.path === '/' ||
-      req.path === '/favicon.ico' ||
+      req.path === '/favicon.ico' || req.path === '/brand.png' ||
+      req.path === '/license.txt' ||
       req.path === '/api/auth/local-token'
     ) {
       return next();
@@ -526,6 +527,22 @@ export class ApiServer {
         return;
       }
       res.type('image/x-icon').set('Cache-Control', 'public, max-age=86400').send(icon);
+    });
+    this.app.get('/brand.png', (_req: Request, res: Response) => {
+      const logo = readAsset('icon.png');
+      if (!logo) {
+        res.status(404).end();
+        return;
+      }
+      res.type('png').set('Cache-Control', 'public, max-age=86400').send(logo);
+    });
+    this.app.get('/license.txt', (_req: Request, res: Response) => {
+      const license = readAsset('license.txt');
+      if (!license) {
+        res.status(404).end();
+        return;
+      }
+      res.type('text/plain').set('Cache-Control', 'public, max-age=86400').send(license);
     });
     this.app.get('/', (_req: Request, res: Response) => res.redirect('/dashboard'));
   }

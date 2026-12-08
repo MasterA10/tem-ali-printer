@@ -12,9 +12,9 @@ Print receipts, kitchen tickets (KOT), barcodes and QR codes from any browser ap
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20(x64)-blue)
-[![Latest release](https://img.shields.io/github/v/release/xenithpulse/xp-thermal-service)](https://github.com/xenithpulse/xp-thermal-service/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/MasterA10/tem-ali-printer)](https://github.com/MasterA10/tem-ali-printer/releases/latest)
 
-[**Download ThermalBridge-Setup.exe**](https://github.com/xenithpulse/xp-thermal-service/releases/latest/download/ThermalBridge-Setup.exe) · [Product page](https://xenithpulse.com/products/thermal-bridge) · [Pulsar Restaurant POS](https://xenithpulse.com/products/restaurant-pos) · [Need integration help?](https://wa.me/97455911793?text=Thermal%20Bridge%20integration)
+[**Download ThermalBridge-Setup.exe**](https://github.com/MasterA10/tem-ali-printer/releases/latest/download/ThermalBridge-Setup.exe)
 
 <img src="docs/dashboard.png" alt="Thermal Bridge dashboard" width="720">
 
@@ -48,7 +48,7 @@ Building your own POS? Use Thermal Bridge standalone. It works with any web app 
 
 ## Quick Start
 
-1. **Download** [`ThermalBridge-Setup.exe`](https://github.com/xenithpulse/xp-thermal-service/releases/latest/download/ThermalBridge-Setup.exe) from Releases.
+1. **Download** [`ThermalBridge-Setup.exe`](https://github.com/MasterA10/tem-ali-printer/releases/latest/download/ThermalBridge-Setup.exe) from Releases.
 2. **Double-click** it. There is no admin prompt; it installs for your Windows user and opens the dashboard.
 3. Click **Detect printers**, type a name for your printer and choose what it is for (Receipt, Kitchen, Label).
 4. Click **Print test page**.
@@ -400,8 +400,8 @@ pending → queued → processing → printing → completed
 Developers only; restaurant owners should use the installer above.
 
 ```bash
-git clone https://github.com/xenithpulse/xp-thermal-service.git
-cd xp-thermal-service
+git clone https://github.com/MasterA10/tem-ali-printer.git
+cd tem-ali-printer
 npm ci
 
 npm run dev        # run the print server from source (ts-node), in the foreground

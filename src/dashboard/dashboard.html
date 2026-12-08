@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>Thermal Bridge</title>
-<link rel="icon" href="/favicon.ico">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <script>
   // Apply the theme before first paint, so a dark-mode till never flashes white.
   (function () {
@@ -24,10 +24,10 @@
   <!-- ═══ Sidebar ═══ -->
   <aside class="hidden w-64 shrink-0 flex-col border-r border-line bg-panel md:flex">
     <div class="flex h-16 items-center gap-3 px-5">
-      <svg class="size-9 shrink-0" viewBox="0 0 256 256" aria-hidden="true" data-logo></svg>
+      <img class="size-9 shrink-0 rounded-lg object-contain" src="/brand.png" alt="Tem Ali">
       <div class="min-w-0 leading-tight">
         <div class="font-display text-[15px] font-semibold tracking-tight">Thermal Bridge</div>
-        <div class="text-[11px] text-fg-3">por XenithPulse</div>
+        <div class="text-[11px] text-fg-3">Tem Ali</div>
       </div>
     </div>
     <nav class="flex-1 space-y-0.5 overflow-y-auto px-3 py-3" id="sideNav" aria-label="Main"></nav>
@@ -44,7 +44,7 @@
       </div>
       <div class="flex items-center gap-2 text-[11px] text-fg-3">
         <svg class="h-3 w-5 shrink-0" viewBox="120 250 784 520" aria-hidden="true"><polyline points="163.84,521.01 344.88,521.01 449.33,286.72 588.6,737.28 686.08,521.01 860.16,521.01" fill="none" stroke="#f97316" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>XenithPulse · v<span id="footerVersion">…</span></span>
+        <span>Tem Ali · v<span id="footerVersion">…</span></span>
       </div>
     </div>
   </aside>
@@ -54,7 +54,7 @@
     <!-- ═══ Top bar (narrow windows) ═══ -->
     <header class="border-b border-line bg-panel md:hidden">
       <div class="flex h-14 items-center gap-3 px-4">
-        <svg class="size-8 shrink-0" viewBox="0 0 256 256" aria-hidden="true" data-logo></svg>
+        <img class="size-8 shrink-0 rounded-lg object-contain" src="/brand.png" alt="Tem Ali">
         <div class="font-display text-[15px] font-semibold tracking-tight">Thermal Bridge</div>
         <button class="btn btn-ghost btn-sm btn-icon ml-auto" data-action="cycleTheme" aria-label="Mudar tema" data-theme-icon></button>
       </div>
@@ -65,9 +65,14 @@
       <div class="mx-auto w-full max-w-6xl space-y-5 px-4 py-6 sm:px-8 sm:py-8">
 
         <!-- Page heading -->
-        <div>
-          <h1 class="font-display text-2xl font-semibold tracking-tight" id="pageTitle">Visão geral</h1>
-          <p class="mt-1 text-fg-2" id="pageSubtitle"></p>
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h1 class="font-display text-2xl font-semibold tracking-tight" id="pageTitle">Visão geral</h1>
+            <p class="mt-1 text-fg-2" id="pageSubtitle"></p>
+          </div>
+          <a class="btn btn-secondary" href="https://cozinha.dominai.cloud/" target="_blank" rel="noopener">
+            <span data-icon="external"></span>Abrir cozinha
+          </a>
         </div>
 
         <!-- Always visible: is printing working, and the two things people come here to do. -->
@@ -356,15 +361,26 @@
           <div class="space-y-5" data-panel="about" hidden>
             <section class="card">
               <div class="flex flex-wrap items-center gap-5 p-6">
-                <svg class="size-16 shrink-0" viewBox="0 0 256 256" aria-hidden="true" data-logo></svg>
+                <img class="size-16 shrink-0 rounded-xl object-contain" src="/brand.png" alt="Tem Ali">
                 <div class="min-w-0 flex-1">
                   <div class="font-display text-xl font-semibold tracking-tight">Thermal Bridge</div>
-                  <div class="text-fg-2">Impressão silenciosa de recibos · por XenithPulse</div>
+                  <div class="text-fg-2">Impressão silenciosa de recibos · Tem Ali</div>
                   <div class="mt-2 flex flex-wrap gap-2" id="aboutChips"></div>
                 </div>
-                <div class="flex flex-wrap gap-2" id="aboutLinks"></div>
               </div>
               <dl class="grid border-t border-line text-[13px] sm:grid-cols-[180px_1fr]" id="appAbout"></dl>
+            </section>
+            <section class="card">
+              <details>
+                <summary class="cursor-pointer px-5 py-4 text-sm font-medium text-fg-2">Créditos de código aberto e licenças</summary>
+                <div class="space-y-3 border-t border-line px-5 py-4 text-[13px] leading-relaxed text-fg-2">
+                  <p>Este produto reutiliza o XP Thermal Service, projeto original da XenithPulse, distribuído sob a licença MIT. A identidade visual e as personalizações Tem Ali são próprias deste produto.</p>
+                  <div class="flex flex-wrap gap-2">
+                    <a class="btn btn-secondary btn-sm" href="https://github.com/xenithpulse/xp-thermal-service" target="_blank" rel="noopener">Projeto original${icon('external', 'size-3.5')}</a>
+                    <a class="btn btn-secondary btn-sm" href="/license.txt" target="_blank" rel="noopener">Texto da licença MIT${icon('external', 'size-3.5')}</a>
+                  </div>
+                </div>
+              </details>
             </section>
             <section class="card">
               <div class="card-head"><h2 class="card-title">Sistema</h2></div>
@@ -374,7 +390,7 @@
         </div>
 
         <footer class="pt-4 pb-2 text-center text-xs text-fg-3">
-          Thermal Bridge por XenithPulse · Apps web imprimem em <span class="font-mono" id="footerUrl">http://127.0.0.1:9100</span>
+          Tem Ali · Apps web imprimem em <span class="font-mono" id="footerUrl">http://127.0.0.1:9100</span>
         </footer>
       </div>
     </main>
@@ -713,13 +729,6 @@ function hydrateIcons(root = document) {
     el.outerHTML = icon(el.dataset.icon, el.className);
   });
 }
-
-// The Thermal Bridge mark, in the XenithPulse palette. Same geometry as
-// assets/icon.ico (scripts/make-icon.mjs).
-const LOGO = '<rect x="4" y="4" width="248" height="248" rx="52" fill="#090e0c" stroke="#f97316" stroke-opacity=".22" stroke-width="5"/>'
-  + '<g fill="none" stroke="#f97316" stroke-linecap="round"><path d="M 35.7 112 A 104 104 0 0 1 220.3 112" stroke-width="18"/><path d="M 128 56 V 98" stroke-width="12"/></g>'
-  + '<path d="M84 98 H172 V214 L161 200 L150 214 L139 200 L128 214 L117 200 L106 214 L95 200 L84 214 Z" fill="#e9f0ed"/>'
-  + '<g stroke="#090e0c" stroke-width="10" stroke-linecap="round"><path d="M102 126 H154 M102 150 H154 M102 174 H136"/></g>';
 
 const TOAST_STYLE = {
   success: { icon: 'checkCircle', cls: 'text-ok' },
@@ -1145,10 +1154,6 @@ async function loadAppInfo() {
     + row('Settings and logs', `<span class="font-mono text-[12px]">${esc(__app.dataDir)}</span>`)
     + row('Address', `<span class="font-mono text-[12px]">${esc(API)}</span>`);
   $('aboutChips').innerHTML = `<span class="chip">v${esc(__app.version)}</span><span class="chip">${esc(modeLabel)}</span>${__app.portable ? '<span class="chip">Portable</span>' : ''}`;
-  $('aboutLinks').innerHTML = `
-    <a class="btn btn-secondary btn-sm" href="${esc(__app.homepageUrl)}" target="_blank" rel="noopener">xenithpulse.com${icon('external', 'size-3.5')}</a>
-    <a class="btn btn-secondary btn-sm" href="${esc(__app.releasesUrl)}" target="_blank" rel="noopener">Releases${icon('external', 'size-3.5')}</a>`;
-
   $('startupRow').hidden = !__app.startup.available;
   $('startupToggle').checked = !!__app.startup.enabled;
   renderNotices();
@@ -1334,24 +1339,9 @@ function renderUpdateStatus() {
   }
 
   const l = u.latest;
-  const dl = u.download;
-  const mb = (n) => (n / 1048576).toFixed(1) + ' MB';
-  let action = '';
-  if (u.installKind === 'none') {
-    action = `<a class="btn btn-secondary btn-sm" href="${esc((__app && __app.releasesUrl) || '#')}" target="_blank" rel="noopener">Download from the releases page${icon('external', 'size-3.5')}</a>`;
-  } else if (dl.state === 'idle' || dl.state === 'failed') {
-    action = `<button class="btn btn-primary btn-sm" data-action="downloadUpdate">${icon('download')}Download ${esc(l.version)}</button>`
-      + (dl.error ? `<p class="mt-2 text-xs text-bad">${esc(dl.error)}</p>` : '');
-  } else if (dl.state === 'downloading') {
-    const pct = dl.total ? Math.min(100, Math.round((dl.received / dl.total) * 100)) : 0;
-    action = `<div class="max-w-md">
-      <div class="mb-1.5 flex justify-between text-xs text-fg-2"><span>Downloading…</span><span class="tabular-nums">${mb(dl.received)} of ${mb(dl.total)}</span></div>
-      <div class="h-2 overflow-hidden rounded-full bg-raised"><div class="h-full rounded-full bg-accent transition-[width] duration-500" style="width:${pct}%"></div></div>
-    </div>`;
-  } else if (dl.state === 'ready') {
-    action = `<p class="mb-3 flex items-center gap-2 text-xs text-fg-2">${icon('shield', 'size-3.5 text-ok')}Checksum verified. ${esc(dl.signatureNote || '')}</p>`
-      + `<button class="btn btn-primary btn-sm" data-action="installUpdate">${icon('arrowUp')}${u.installKind === 'portable' ? 'Show the new exe' : 'Install update'}</button>`;
-  }
+  const releasesUrl = (__app && __app.releasesUrl) || '#';
+  const action = `<a class="btn btn-primary btn-sm" href="${esc(l.url)}" target="_blank" rel="noopener">${icon('download')}Download installer (.exe)</a>
+    <a class="btn btn-secondary btn-sm" href="${esc(releasesUrl)}" target="_blank" rel="noopener">More release files${icon('external', 'size-3.5')}</a>`;
   box.innerHTML = `
     <div class="flex items-start gap-3">
       <span class="grid size-9 shrink-0 place-items-center rounded-full bg-accent/10 text-accent">${icon('arrowUp')}</span>
@@ -1362,27 +1352,6 @@ function renderUpdateStatus() {
         <div class="mt-4">${action}</div>
       </div>
     </div>`;
-}
-
-async function downloadUpdate() {
-  const d = await api('POST', '/api/app/updates/download');
-  if (d.error) {
-    toast(d.message || 'Download failed', 'error');
-    return;
-  }
-  __updates = d;
-  renderUpdateStatus();
-  // Poll until the download settles; the page stays usable meanwhile.
-  const timer = setInterval(async () => {
-    __updates = await api('GET', '/api/app/updates');
-    renderUpdateStatus();
-    if (__updates.download.state !== 'downloading') clearInterval(timer);
-  }, 1000);
-}
-
-async function installUpdate() {
-  const d = await api('POST', '/api/app/updates/install');
-  toast(d.message || (d.error ? 'Could not start the update' : 'Done'), d.error ? 'error' : 'success');
 }
 
 // ── Queue ─────────────────────────────────────────────────────────────────────
@@ -2570,7 +2539,7 @@ const ACTIONS = {
   saveServerConfig, saveSecurityConfig, runBackupNow,
   refreshPrinters: () => { loadPrinters(); toast('Printers refreshed', 'info'); },
   openDiscover, rescanDiscover, autoSetup, scanNetwork: scanNetworkForPrinters,
-  printTestPage, checkForUpdates, downloadUpdate, installUpdate,
+  printTestPage, checkForUpdates,
   importLegacy, dismissLegacy, cycleTheme, testConnection, testDrawerPulse,
   copyUrl: (el) => copyUrl(el),
   setupRole: (el) => setupAsRole(el),
@@ -2649,7 +2618,6 @@ document.querySelectorAll('dialog').forEach((d) => {
 });
 
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('[data-logo]').forEach((svg) => { svg.innerHTML = LOGO; });
   hydrateIcons();
   applyTheme(savedTheme());
 

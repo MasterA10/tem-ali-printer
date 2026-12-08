@@ -7,6 +7,8 @@
   "assets": {
     "dashboard.html": "public/dashboard.html",
     "icon.ico": "assets/icon.ico",
+    "icon.png": "assets/icon.png",
+    "license.txt": "LICENSE",
     "sql-wasm.wasm": "node_modules/sql.js/dist/sql-wasm.wasm",
     "config.example.json": "config.example.json",
     "ThermalBridgeTray.exe": "build/helpers/ThermalBridgeTray.exe",

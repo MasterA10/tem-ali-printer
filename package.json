@@ -1,14 +1,14 @@
 {
   "name": "thermal-bridge",
-  "version": "3.0.1",
-  "description": "Thermal Bridge by XenithPulse: silent receipt printing for web apps. A local service that prints ESC/POS to USB and network thermal printers.",
-  "homepage": "https://xenithpulse.com/products/thermal-bridge",
+  "version": "3.0.2",
+  "description": "Thermal Bridge by Tem Ali: silent receipt printing for web apps. A local service that prints ESC/POS to USB and network thermal printers.",
+  "homepage": "https://github.com/MasterA10/tem-ali-printer",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/xenithpulse/xp-thermal-service.git"
+    "url": "git+https://github.com/MasterA10/tem-ali-printer.git"
   },
   "bugs": {
-    "url": "https://github.com/xenithpulse/xp-thermal-service/issues"
+    "url": "https://github.com/MasterA10/tem-ali-printer/issues"
   },
   "main": "dist/index.js",
   "bin": {
@@ -25,7 +25,6 @@
     "app": "npm run build:dashboard && npm run bundle && node dist/thermal-bridge.cjs",
     "cli": "ts-node src/cli.ts",
     "build:exe": "npm run typecheck && npm run build:dashboard && node scripts/build-exe.mjs",
-    "publish:r2": "node scripts/publish-r2.mjs",
     "icon": "node scripts/make-icon.mjs",
     "test": "jest",
     "lint": "eslint src tests scripts && node scripts/build-dashboard.mjs --check",

@@ -6,6 +6,11 @@ Este projeto é uma versão derivada e personalizada do XP Thermal Service,
 desenvolvida para integrar um ecossistema proprietário de soluções para
 restaurantes.
 
+O código deste repositório é distribuído sob a licença MIT (ver `LICENSE`).
+A identidade visual e comercial Tem Ali pode evoluir independentemente, mas
+a licença e os avisos de copyright do projeto-base devem acompanhar as cópias
+distribuídas.
+
 O objetivo é reaproveitar o motor de impressão open source, mantendo
 independência tecnológica, identidade visual própria, funcionalidades
 exclusivas e controle sobre o ciclo de desenvolvimento e distribuição.
@@ -38,6 +43,12 @@ https://github.com/xenithpulse/xp-thermal-service.git
 
 O produto deve possuir identidade visual e comercial independente
 do projeto original.
+
+Na interface e nos materiais distribuídos, priorizar a identidade Tem Ali.
+Manter a atribuição ao XP Thermal Service e à XenithPulse em uma área
+secundária de créditos/licenças (por exemplo, Configurações → Sobre), sem
+poluir a navegação ou o rodapé principal. Não reproduzir trechos de código
+original na interface.
 
 As personalizações podem incluir:
 
@@ -218,6 +229,12 @@ os consumidores potencialmente afetados.
 
 Preservar os arquivos LICENSE e os avisos de direitos autorais
 exigidos pelas licenças aplicáveis.
+
+Este repositório contém a licença MIT com o aviso `Copyright (c) 2026
+XenithPulse`. Preservar o texto integral da licença nas distribuições e
+manter a atribuição ao projeto original acessível na seção de créditos.
+Uma apresentação visual discreta não autoriza remover nem ocultar o aviso
+de licença exigido nas cópias do software.
 
 Verificar a licença de cada nova dependência antes de incorporá-la.
 

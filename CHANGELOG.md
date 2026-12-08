@@ -1,5 +1,13 @@
 # Changelog
 
+## v3.0.2 — Tem Ali GitHub release updates
+
+- The dashboard checks the latest release from this public repository and links to the installer for manual download.
+- Git tags trigger the Windows build and publish the installer and portable executable as GitHub Release assets.
+- Removed the separate R2 update channel.
+- Added the Tem Ali branding and a kitchen-system shortcut to the dashboard and tray.
+- Kept the XP Thermal Service attribution and MIT license in the app's credits section.
+
 ## v3.0.1 — Thermal Bridge: single-file installer, no admin, no Node.js required
 
 XP Thermal Service is now **Thermal Bridge by XenithPulse**.

@@ -81,10 +81,7 @@ export function registerAppRoutes(app: Express, deps: AppRoutesDeps): void {
   const portable = mode === 'user' && exe && !isInstalledCopy();
   const startupAvailable = mode === 'user' && exe;
 
-  const updates = new UpdateManager({
-    dataDir,
-    installKind: mode === 'user' && exe ? (portable ? 'portable' : 'setup') : 'none'
-  });
+  const updates = new UpdateManager();
 
   const fail = (res: Response, error: unknown, status = 400) => {
     res.status(status).json({ error: 'APP_ERROR', message: (error as Error).message ?? String(error) });
@@ -146,22 +143,6 @@ export function registerAppRoutes(app: Express, deps: AppRoutesDeps): void {
 
   app.post('/api/app/updates/check', localOperatorOnly, async (_req, res) => {
     res.json(await updates.check());
-  });
-
-  app.post('/api/app/updates/download', localOperatorOnly, (_req, res) => {
-    try {
-      res.json(updates.download());
-    } catch (error) {
-      fail(res, error);
-    }
-  });
-
-  app.post('/api/app/updates/install', localOperatorOnly, async (_req, res) => {
-    try {
-      res.json(await updates.install());
-    } catch (error) {
-      fail(res, error);
-    }
   });
 
   app.post('/api/app/legacy/import', localOperatorOnly, async (_req, res) => {

@@ -535,16 +535,13 @@ sealed class SetupWindow : Form
             using (LinearGradientBrush ground = new LinearGradientBrush(new Rectangle(0, 0, w, h), Brand.PanelTop, Brand.PanelBottom, 90f))
                 g.FillRectangle(ground, 0, 0, w, h);
 
-            // A faint emerald light behind the mark.
-            float cx = w / 2f, cy = S(122);
-            Brand.DrawHalo(g, new RectangleF(cx - S(170), cy - S(130), S(340), S(260)), Brand.Emerald, 0.16f);
-
-            Brand.DrawPulse(g, cx, cy, S(134), S(7.5f));
-            Brand.DrawTracked(g, "Thermal Bridge", fBrandName, Brand.Chalk, cx, S(184), 0);
+            float cx = w / 2f;
+            if (Brand.AppIcon != null)
+                g.DrawImage(Brand.AppIcon, R((SIDE - 152) / 2, 42, 152, 152));
+            Brand.DrawTracked(g, "Thermal Bridge", fBrandName, Brand.Chalk, cx, S(216), 0);
             using (Pen hair = new Pen(Brand.WithAlpha(Brand.Emerald, 90), Math.Max(1f, S(1))))
-                g.DrawLine(hair, cx - S(44), S(225), cx + S(44), S(225));
-            Brand.DrawTracked(g, "IMPRESSÃO DE RECIBOS", fBrandTag, Brand.Muted, cx, S(238), S(2.4f));
-            Brand.DrawWordmark(g, cx, h - S(34), S(9.5f), Brand.WithAlpha(Brand.Chalk, 150));
+                g.DrawLine(hair, cx - S(44), S(252), cx + S(44), S(252));
+            Brand.DrawTracked(g, "IMPRESSÃO DE RECIBOS", fBrandTag, Brand.Muted, cx, S(267), S(2.4f));
         }
         return bmp;
     }
@@ -565,7 +562,7 @@ sealed class SetupWindow : Form
                     if (k == Kind.Fresh)
                     {
                         Title(g, "Instalar Thermal Bridge");
-                        Sub(g, "Versão " + v + "  ·  por XenithPulse");
+                        Sub(g, "Versão " + v);
                         Body(g, "Imprime recibos do PDV web direto na impressora. Sem janela de impressão, sem cliques extras.", 44);
                         Facts(g, "Instala só para " + user + ", sem senha de admin",
                             "Roda silenciosamente na bandeja do sistema",
@@ -626,7 +623,7 @@ sealed class SetupWindow : Form
             case Page.Confirm:
                 DrawIcon(g);
                 Title(g, "Desinstalar Thermal Bridge");
-                Sub(g, installed != null ? "Versão " + installed + "  ·  por XenithPulse" : "Instalação incompleta  ·  restos serão limpos");
+                Sub(g, installed != null ? "Versão " + installed : "Instalação incompleta  ·  restos serão limpos");
                 Body(g, "Remove o Thermal Bridge deste computador. Apps web não poderão mais imprimir por ele.", 44);
                 break;
             case Page.Removed:

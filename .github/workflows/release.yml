@@ -1,12 +1,8 @@
-# Builds and publishes a release when a v* tag is pushed:
-#   lint + test -> exe + installer (optionally signed) -> GitHub Release -> R2 update channel
+# Builds and publishes a GitHub Release when a v* tag is pushed:
+#   lint + test -> exe + installer (optionally signed) -> GitHub Release
 #
-# Repository secrets (all optional; without them the build is unsigned and/or
-# R2 is skipped, with a warning). See docs/BUILD.md.
+# Repository secrets (optional; without them the build is unsigned). See docs/BUILD.md.
 #   SIGN_PFX_BASE64, SIGN_PFX_PASSWORD               code-signing certificate (.pfx, base64)
-#   RCLONE_CONFIG_R2POS_ACCESS_KEY_ID                R2 API token (Object Read & Write on the bucket)
-#   RCLONE_CONFIG_R2POS_SECRET_ACCESS_KEY
-#   RCLONE_CONFIG_R2POS_ENDPOINT                     https://<account_id>.r2.cloudflarestorage.com
 
 name: Release
 
@@ -77,22 +73,6 @@ jobs:
             "release/ThermalBridge-Setup.exe" `
             "release/ThermalBridge-Portable-$version.exe" `
             "release/SHA256SUMS.txt" `
-            "release/manifest.json" `
+            "release/LICENSE.txt" `
             --title "Thermal Bridge $version" `
             --notes-file build/release-notes.md
-
-      - name: Publish to the R2 update channel
-        shell: pwsh
-        env:
-          RCLONE_CONFIG_R2POS_TYPE: s3
-          RCLONE_CONFIG_R2POS_PROVIDER: Cloudflare
-          RCLONE_CONFIG_R2POS_ACCESS_KEY_ID: ${{ secrets.RCLONE_CONFIG_R2POS_ACCESS_KEY_ID }}
-          RCLONE_CONFIG_R2POS_SECRET_ACCESS_KEY: ${{ secrets.RCLONE_CONFIG_R2POS_SECRET_ACCESS_KEY }}
-          RCLONE_CONFIG_R2POS_ENDPOINT: ${{ secrets.RCLONE_CONFIG_R2POS_ENDPOINT }}
-        run: |
-          if (-not $env:RCLONE_CONFIG_R2POS_ACCESS_KEY_ID) {
-            Write-Host "::warning::R2 secrets are not set; the update channel was not published."
-            exit 0
-          }
-          choco install rclone -y --no-progress
-          npm run publish:r2

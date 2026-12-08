@@ -37,8 +37,8 @@ sealed class SetupException : Exception
 static class Engine
 {
     public const string HomepageUrl = "https://xenithpulse.com/products/thermal-bridge";
-    public const string SupportUrl = "https://github.com/xenithpulse/xp-thermal-service/issues";
-    public const string ReleasesUrl = "https://github.com/xenithpulse/xp-thermal-service/releases";
+    public const string SupportUrl = "https://github.com/MasterA10/tem-ali-printer/issues";
+    public const string ReleasesUrl = "https://github.com/MasterA10/tem-ali-printer/releases/latest";
 
     const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\ThermalBridge";
     // Thermal Bridge 3.0.1's first installer registered itself under this key,

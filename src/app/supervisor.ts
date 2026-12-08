@@ -159,6 +159,9 @@ export async function runSupervisor(options: SupervisorOptions): Promise<void> {
       case 'open':
         openDashboard();
         break;
+      case 'kitchen':
+        openUrl('https://cozinha.dominai.cloud/');
+        break;
       case 'printers':
         openDashboard('#printers');
         break;

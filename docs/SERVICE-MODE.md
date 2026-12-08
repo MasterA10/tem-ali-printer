@@ -129,17 +129,9 @@ To move Pulsar onto the single exe instead:
    `C:\ProgramData\XPThermalService\config.json` to `C:\ProgramData\ThermalBridge\config.json`
    before the first start.
 
-### Updating the service from the manifest
+### Updating the service
 
-Pulsar's updater (`lib/updates`) could keep a service-mode install current
-from the same manifest it already knows how to read:
-
-- URL `https://updates.xenithpulse.com/thermal-bridge/manifest.json`, channel `stable`, schema 1.
-- The top-level entry is the per-user installer, which suits desktops rather
-  than services. For a service, use the **`portable`** entry
-  (`url`, `sha256`, `sizeBytes`), which needs only a small addition to
-  `parseChannel`.
-- Verify it as Pulsar already does (`downloadAndVerify` for SHA-256 and size,
-  `inspectSignature` for Authenticode with publisher "XenithPulse"). Then, from
-  the elevated `apply-update.ps1`, run `ThermalBridge-Portable-<version>.exe --install-service`.
-  That stops the service, swaps the binaries and starts it again.
+Download the portable executable from the latest public GitHub Release, then
+run `ThermalBridge-Portable-<version>.exe --install-service` from an elevated
+terminal to replace the service installation. The release page also contains
+`SHA256SUMS.txt` for checking the downloaded file.

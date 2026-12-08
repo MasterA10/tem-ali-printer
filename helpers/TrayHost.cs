@@ -45,6 +45,7 @@ static class TrayHost
         var open = Item("Abrir painel", "open");
         open.Font = new Font(open.Font, FontStyle.Bold);
         menu.Items.Add(open);
+        menu.Items.Add(Item("Abrir cozinha", "kitchen"));
         menu.Items.Add(Item("Imprimir teste", "test"));
         printers = new ToolStripMenuItem("Impressoras");
         printers.DropDownItems.Add(new ToolStripMenuItem("Sem impressoras") { Enabled = false });

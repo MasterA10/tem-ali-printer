@@ -5,12 +5,12 @@
  *   ThermalBridge-Setup-<version>.exe     per-user installer (installer/*.cs)
  *   ThermalBridge-Setup.exe               the same file, stable name for /latest links
  *   ThermalBridge-Portable-<version>.exe  runs from anywhere, no install
- *   SHA256SUMS.txt, manifest.json         for GitHub Releases and the R2 update channel
+ *   SHA256SUMS.txt, LICENSE.txt           for GitHub Releases
  *
  * Steps: compile the two C# helpers -> bundle with esbuild -> Node SEA blob ->
  * copy node.exe, set icon and version info, inject the blob, mark it a GUI
  * program -> sign (optional) -> installer (Uninstall.exe, the LZMS-packed app,
- * and the setup exe around them) -> checksums and manifest.
+ * and the setup exe around them) -> checksums and release notes.
  * docs/BUILD.md explains each decision.
  *
  *   node scripts/build-exe.mjs [--portable-only]
@@ -192,6 +192,7 @@ sign(exePath);
 
 const portable = at('release', `ThermalBridge-Portable-${version}.exe`);
 fs.copyFileSync(exePath, portable);
+fs.copyFileSync(at('LICENSE'), at('release', 'LICENSE.txt'));
 
 // ── 7. Installer ──────────────────────────────────────────────────────────────
 // installer/*.cs, compiled twice: without the app inside it is Uninstall.exe;
@@ -209,6 +210,7 @@ if (portableOnly) {
     `/win32icon:${at('assets', 'icon.ico')}`,
     `/win32manifest:${at('installer', 'setup.manifest')}`,
     `/resource:${at('assets', 'icon.png')},icon.png`,
+    `/resource:${at('LICENSE')},LICENSE.txt`,
     '/r:System.Windows.Forms.dll', '/r:System.Drawing.dll', '/r:System.Web.Extensions.dll'
   ];
 
@@ -243,36 +245,13 @@ if (portableOnly) {
   outputs.unshift(setup, stable);
 }
 
-// ── 8. Checksums and update manifest ─────────────────────────────────────────
-step('Writing SHA256SUMS.txt and manifest.json');
-const sums = outputs.map((f) => `${sha256(f)}  ${path.basename(f)}`).join('\n') + '\n';
+// ── 8. Checksums and release notes ────────────────────────────────────────────
+step('Writing SHA256SUMS.txt and release notes');
+const sums = [...outputs, at('release', 'LICENSE.txt')].map((f) => `${sha256(f)}  ${path.basename(f)}`).join('\n') + '\n';
 fs.writeFileSync(at('release', 'SHA256SUMS.txt'), sums);
 
-const domain = process.env.PUBLISH_DOMAIN || process.env.POS_RELEASE_DOMAIN || 'updates.xenithpulse.com';
-const channel = process.env.PUBLISH_CHANNEL || 'stable';
-const baseUrl = `https://${domain}/thermal-bridge`;
-const fileEntry = (file) => ({
-  url: `${baseUrl}/${path.basename(file)}`,
-  sha256: sha256(file),
-  sizeBytes: fs.statSync(file).size
-});
-// The GitHub release body; build/ rather than release/ so it is not uploaded as a file.
+// GitHub Actions uses this as the release body when it creates the GitHub Release.
 fs.writeFileSync(at('build', 'release-notes.md'), changelogNotes(version) || `Thermal Bridge ${version}`);
-if (!portableOnly) {
-  const manifest = {
-    schema: 1,
-    channels: {
-      [channel]: {
-        version,
-        ...fileEntry(outputs[0]),
-        releasedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
-        notes: shorten(changelogNotes(version), 2000),
-        portable: fileEntry(portable)
-      }
-    }
-  };
-  fs.writeFileSync(at('release', 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
-}
 
 step('Done');
 for (const f of [...outputs, at('release', 'SHA256SUMS.txt')]) {
@@ -369,13 +348,6 @@ function setGuiSubsystem(file) {
   if (buf.toString('latin1', pe, pe + 4) !== 'PE\0\0') throw new Error('Not a PE file');
   buf.writeUInt16LE(2, pe + 24 + 68); // IMAGE_SUBSYSTEM_WINDOWS_GUI
   fs.writeFileSync(file, buf);
-}
-
-/** Cut at the last whole line that fits; the dashboard shows the rest on GitHub. */
-function shorten(text, max) {
-  if (text.length <= max) return text;
-  const cut = text.slice(0, max);
-  return `${cut.slice(0, cut.lastIndexOf('\n')).trimEnd()}\n…`;
 }
 
 /** The CHANGELOG.md section for this version, as plain text. */

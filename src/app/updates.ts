@@ -1,32 +1,18 @@
 /**
- * Update checks, mirroring Pulsar POS's updater (lib/updates in that repo):
+ * Update checks use the latest public GitHub Release for Tem Ali. Publishing a
+ * version is driven by a Git tag; GitHub Actions builds the Windows installer
+ * and attaches it to the release. The operator downloads it manually.
  *
- *   - the same manifest schema, published by the same pipeline to the same
- *     bucket, under thermal-bridge/ at updates.xenithpulse.com
- *   - SHA-256 from the manifest for integrity, checked while downloading
- *   - Authenticode for origin, delegated to Windows (Get-AuthenticodeSignature)
- *     and accepted only when Valid and signed by the expected publisher
- *
- * Everything is outbound HTTPS, and only when someone clicks "Check for
- * updates". There is no background polling, no telemetry, and nothing is ever
- * installed until the operator clicks "Install update".
- *
- * GitHub Releases is the fallback, used only when the manifest is unreachable.
+ * Checks happen only when someone clicks "Check for updates". There is no
+ * background polling or telemetry.
  */
 
-import { spawn } from 'child_process';
-import { createHash } from 'crypto';
-import * as fs from 'fs';
-import * as path from 'path';
-import { runPowerShell } from '../printers/windows-printers';
-import { VERSION, COMPANY } from './identity';
+import { VERSION } from './identity';
 
-export const DEFAULT_MANIFEST_URL = 'https://updates.xenithpulse.com/thermal-bridge/manifest.json';
-export const GITHUB_LATEST_URL = 'https://api.github.com/repos/xenithpulse/xp-thermal-service/releases/latest';
+export const GITHUB_LATEST_URL = 'https://api.github.com/repos/MasterA10/tem-ali-printer/releases/latest';
 
 const MAX_MANIFEST_BYTES = 256 * 1024;
 const FETCH_TIMEOUT_MS = 20_000;
-const DOWNLOAD_TIMEOUT_MS = 30 * 60_000;
 const MAX_DOWNLOAD_BYTES = 512 * 1024 * 1024;
 
 // ── Versions ──────────────────────────────────────────────────────────────────
@@ -222,115 +208,7 @@ export async function fetchGithubLatest(): Promise<UpdateInfo> {
   };
 }
 
-// ── Verification ──────────────────────────────────────────────────────────────
-
-export interface SignatureCheck {
-  status: string;
-  subject: string | null;
-  /** Valid, and signed by the expected publisher. */
-  trusted: boolean;
-}
-
-/** Ask Windows whether the file is Authenticode-signed, and by whom. */
-export async function inspectSignature(file: string, expectedPublisher: string): Promise<SignatureCheck> {
-  const result = await runPowerShell(
-    `
-      $ErrorActionPreference = 'Stop'
-      $sig = Get-AuthenticodeSignature -LiteralPath $env:TB_SIGNED_FILE
-      $subject = ''
-      if ($sig.SignerCertificate) { $subject = $sig.SignerCertificate.Subject }
-      Write-Output ([string]$sig.Status)
-      Write-Output $subject
-    `,
-    { TB_SIGNED_FILE: file },
-    60_000
-  );
-  const [status = 'UnknownError', subject = ''] = result.stdout.split(/\r?\n/).map((l) => l.trim());
-  const subjectOrNull = subject || null;
-  const trusted =
-    status === 'Valid' &&
-    !!subjectOrNull &&
-    expectedPublisher.length > 0 &&
-    subjectOrNull.toLowerCase().includes(expectedPublisher.toLowerCase());
-  return { status: result.ok ? status : 'UnknownError', subject: subjectOrNull, trusted: result.ok && trusted };
-}
-
-export function describeSignature(sig: SignatureCheck | null, expectedPublisher: string): string {
-  if (!sig) return 'The signature was not checked.';
-  if (sig.trusted) return `Signed by ${sig.subject}.`;
-  if (sig.status === 'NotSigned') return 'The installer is not code-signed.';
-  if (sig.status === 'Valid') return `It is signed by "${sig.subject}", not by ${expectedPublisher}.`;
-  return `Windows reported the signature as ${sig.status}.`;
-}
-
-export function sha256File(file: string): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const hash = createHash('sha256');
-    fs.createReadStream(file)
-      .on('data', (chunk) => hash.update(chunk))
-      .on('error', reject)
-      .on('end', () => resolve(hash.digest('hex')));
-  });
-}
-
-/**
- * Download to a .part file, hashing as the bytes arrive, and only rename it
- * into place once the size and SHA-256 both match the manifest.
- */
-export async function downloadVerified(
-  file: UpdateFile,
-  target: string,
-  onProgress?: (received: number) => void
-): Promise<void> {
-  fs.mkdirSync(path.dirname(target), { recursive: true });
-  const part = `${target}.part`;
-  const hash = createHash('sha256');
-  let received = 0;
-
-  try {
-    const res = await fetchWithTimeout(file.url, {}, DOWNLOAD_TIMEOUT_MS);
-    if (!res.ok || !res.body) throw new Error(`Download failed: HTTP ${res.status}`);
-
-    const out = fs.openSync(part, 'w');
-    try {
-      const reader = res.body.getReader();
-      for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        received += value.byteLength;
-        if (received > MAX_DOWNLOAD_BYTES || received > file.sizeBytes) {
-          throw new Error(`The download is larger than the ${file.sizeBytes} bytes the manifest promised.`);
-        }
-        hash.update(value);
-        fs.writeSync(out, value);
-        onProgress?.(received);
-      }
-    } finally {
-      fs.closeSync(out);
-    }
-
-    const actual = hash.digest('hex');
-    if (received !== file.sizeBytes) {
-      throw new Error(`Size mismatch: expected ${file.sizeBytes} bytes, received ${received}.`);
-    }
-    if (actual !== file.sha256) {
-      throw new Error(
-        `The download FAILED verification. Expected SHA-256 ${file.sha256}, got ${actual}. ` +
-          'It was corrupted or tampered with, and has been deleted.'
-      );
-    }
-    fs.renameSync(part, target);
-  } catch (error) {
-    try {
-      fs.unlinkSync(part);
-    } catch {
-      // Already gone.
-    }
-    throw error;
-  }
-}
-
-// ── The flow the dashboard drives ─────────────────────────────────────────────
+// ── Manual release check ──────────────────────────────────────────────────────
 
 export interface UpdateStatus {
   currentVersion: string;
@@ -339,48 +217,17 @@ export interface UpdateStatus {
   available: boolean;
   latest: UpdateInfo | null;
   error: string | null;
-  download: {
-    state: 'idle' | 'downloading' | 'ready' | 'failed';
-    received: number;
-    total: number;
-    file: string | null;
-    signature: SignatureCheck | null;
-    signatureNote: string | null;
-    error: string | null;
-  };
-  /** What "install" does here: run the installer, or reveal a new portable exe. */
-  installKind: 'setup' | 'portable' | 'none';
-}
-
-export interface UpdateManagerOptions {
-  dataDir: string;
-  installKind: UpdateStatus['installKind'];
-  manifestUrl?: string;
-  channel?: string;
-  expectedPublisher?: string;
 }
 
 export class UpdateManager {
-  private readonly manifestUrl: string;
-  private readonly channel: string;
-  private readonly publisher: string;
-  private status: UpdateStatus;
-
-  constructor(private readonly options: UpdateManagerOptions) {
-    this.manifestUrl = options.manifestUrl || process.env.TB_UPDATE_URL || DEFAULT_MANIFEST_URL;
-    this.channel = options.channel || process.env.TB_UPDATE_CHANNEL || 'stable';
-    this.publisher = options.expectedPublisher || process.env.TB_UPDATE_PUBLISHER || COMPANY;
-    this.status = {
-      currentVersion: VERSION,
-      checking: false,
-      checkedAt: null,
-      available: false,
-      latest: null,
-      error: null,
-      download: { state: 'idle', received: 0, total: 0, file: null, signature: null, signatureNote: null, error: null },
-      installKind: options.installKind
-    };
-  }
+  private status: UpdateStatus = {
+    currentVersion: VERSION,
+    checking: false,
+    checkedAt: null,
+    available: false,
+    latest: null,
+    error: null
+  };
 
   getStatus(): UpdateStatus {
     return this.status;
@@ -390,13 +237,7 @@ export class UpdateManager {
     if (this.status.checking) return this.status;
     this.status = { ...this.status, checking: true, error: null };
     try {
-      let latest: UpdateInfo;
-      try {
-        latest = await fetchManifest(this.manifestUrl, this.channel);
-      } catch (error) {
-        if (!(error instanceof ManifestError && error.unreachable)) throw error;
-        latest = await fetchGithubLatest();
-      }
+      const latest = await fetchGithubLatest();
       this.status = {
         ...this.status,
         latest,
@@ -409,77 +250,5 @@ export class UpdateManager {
       this.status = { ...this.status, checking: false };
     }
     return this.status;
-  }
-
-  /** Start downloading the latest release in the background. */
-  download(): UpdateStatus {
-    const latest = this.status.latest;
-    if (this.options.installKind === 'none') {
-      throw new Error('This copy is updated by whoever installed it (a POS installer, or a build from source).');
-    }
-    if (!latest || !this.status.available) throw new Error('There is no update to download. Check for updates first.');
-    if (this.status.download.state === 'downloading') return this.status;
-
-    const portable = this.options.installKind === 'portable';
-    const file = portable ? latest.portable ?? null : latest;
-    if (!file) throw new Error('This release has no portable download.');
-
-    const name = portable ? `ThermalBridge-Portable-${latest.version}.exe` : `ThermalBridge-Setup-${latest.version}.exe`;
-    const target = path.join(this.options.dataDir, 'updates', name);
-    this.status.download = {
-      state: 'downloading', received: 0, total: file.sizeBytes, file: null, signature: null, signatureNote: null, error: null
-    };
-
-    void downloadVerified(file, target, (received) => {
-      this.status.download.received = received;
-    })
-      .then(async () => {
-        const signature = await inspectSignature(target, this.publisher);
-        this.status.download = {
-          ...this.status.download,
-          state: 'ready',
-          file: target,
-          signature,
-          signatureNote: describeSignature(signature, this.publisher)
-        };
-      })
-      .catch((error: Error) => {
-        this.status.download = { ...this.status.download, state: 'failed', error: error.message };
-      });
-
-    return this.status;
-  }
-
-  /**
-   * Run the verified installer, which asks the running app to quit before it
-   * replaces any files and starts the new version afterwards. A portable
-   * update is revealed in Explorer instead.
-   */
-  async install(): Promise<{ launched: boolean; message: string }> {
-    const dl = this.status.download;
-    if (dl.state !== 'ready' || !dl.file) throw new Error('The update has not finished downloading.');
-
-    // Re-hash immediately before use: the file sat in a user-writable folder.
-    const expected = this.options.installKind === 'portable' ? this.status.latest?.portable?.sha256 : this.status.latest?.sha256;
-    if (!expected || (await sha256File(dl.file)) !== expected) {
-      throw new Error('The downloaded file no longer matches its checksum. Check for updates again.');
-    }
-
-    if (this.options.installKind === 'portable') {
-      spawn('explorer.exe', [`/select,${dl.file}`], { detached: true, stdio: 'ignore', windowsHide: false }).unref();
-      return { launched: true, message: 'The new portable exe is ready. Quit this copy and run the new one.' };
-    }
-
-    if (!dl.signature?.trusted) {
-      throw new Error(
-        `Thermal Bridge will not run this installer: ${describeSignature(dl.signature, this.publisher)} ` +
-          'Download it yourself from the releases page if you trust it.'
-      );
-    }
-
-    // --update: install straight away with a progress window, then start the
-    // new version in the background; this page reconnects by itself.
-    spawn(dl.file, ['--update'], { detached: true, stdio: 'ignore', windowsHide: false }).unref();
-    return { launched: true, message: 'Updating now. Thermal Bridge restarts by itself in a few seconds.' };
   }
 }

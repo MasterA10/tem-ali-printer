@@ -8,16 +8,16 @@
  *
  *   to tray:   header<TAB>text      tooltip<TAB>text      startup<TAB>1|0
  *              printers<TAB>name|1<TAB>name|0             notify<TAB>title<TAB>text
- *   from tray: open  test  printers  startup  logs  updates  quit
+ *   from tray: open  kitchen  test  printers  startup  logs  updates  quit
  */
 
 import { ChildProcess, spawn } from 'child_process';
 import { EventEmitter } from 'events';
 import * as readline from 'readline';
 
-export type TrayAction = 'open' | 'test' | 'printers' | 'startup' | 'logs' | 'updates' | 'quit';
+export type TrayAction = 'open' | 'kitchen' | 'test' | 'printers' | 'startup' | 'logs' | 'updates' | 'quit';
 
-const ACTIONS: readonly string[] = ['open', 'test', 'printers', 'startup', 'logs', 'updates', 'quit'];
+const ACTIONS: readonly string[] = ['open', 'kitchen', 'test', 'printers', 'startup', 'logs', 'updates', 'quit'];
 
 /** Tabs and newlines are the protocol's separators; nothing else needs escaping. */
 function clean(text: string): string {

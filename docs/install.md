@@ -47,7 +47,7 @@ Not needed: Node.js, administrator rights, firewall changes.
 
 ## Install
 
-1. Download `ThermalBridge-Setup.exe` from the [latest release](https://github.com/xenithpulse/xp-thermal-service/releases/latest).
+1. Download `ThermalBridge-Setup.exe` from the [latest release](https://github.com/MasterA10/tem-ali-printer/releases/latest).
 2. Double-click it. There is no UAC prompt: it installs for the current Windows
    user into `%LOCALAPPDATA%\Programs\ThermalBridge`.
 3. Click **Install**. It takes a few seconds. Leave **Open Thermal Bridge now**
