@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.0.3 — Atualização do dashboard
+
+- Regenera `public/dashboard.html` para corresponder à versão fonte usada no build do Windows.
+
 ## v3.0.2 — Tem Ali GitHub release updates
 
 - The dashboard checks the latest release from this public repository and links to the installer for manual download.
