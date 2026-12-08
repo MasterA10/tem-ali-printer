@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,23 +27,23 @@
       <svg class="size-9 shrink-0" viewBox="0 0 256 256" aria-hidden="true" data-logo></svg>
       <div class="min-w-0 leading-tight">
         <div class="font-display text-[15px] font-semibold tracking-tight">Thermal Bridge</div>
-        <div class="text-[11px] text-fg-3">by XenithPulse</div>
+        <div class="text-[11px] text-fg-3">por XenithPulse</div>
       </div>
     </div>
     <nav class="flex-1 space-y-0.5 overflow-y-auto px-3 py-3" id="sideNav" aria-label="Main"></nav>
     <div class="space-y-3 border-t border-line px-5 py-4">
       <div class="flex items-center justify-between text-xs">
-        <span class="flex items-center gap-2 text-fg-2" id="liveLabel" title="Connecting…">
+        <span class="flex items-center gap-2 text-fg-2" id="liveLabel" title="Conectando…">
           <span class="relative flex size-2">
             <span class="absolute inline-flex size-full rounded-full bg-fg-3" id="livePing"></span>
             <span class="relative inline-flex size-2 rounded-full bg-fg-3" id="liveDot"></span>
           </span>
-          <span id="liveText">Connecting…</span>
+          <span id="liveText">Conectando…</span>
         </span>
-        <button class="btn btn-ghost btn-sm btn-icon" data-action="cycleTheme" id="themeButton" title="Theme" aria-label="Change theme"></button>
+        <button class="btn btn-ghost btn-sm btn-icon" data-action="cycleTheme" id="themeButton" title="Tema" aria-label="Mudar tema"></button>
       </div>
       <div class="flex items-center gap-2 text-[11px] text-fg-3">
-        <svg class="h-3 w-5 shrink-0" viewBox="120 250 784 520" aria-hidden="true"><polyline points="163.84,521.01 344.88,521.01 449.33,286.72 588.6,737.28 686.08,521.01 860.16,521.01" fill="none" stroke="#34d399" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="h-3 w-5 shrink-0" viewBox="120 250 784 520" aria-hidden="true"><polyline points="163.84,521.01 344.88,521.01 449.33,286.72 588.6,737.28 686.08,521.01 860.16,521.01" fill="none" stroke="#f97316" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>XenithPulse · v<span id="footerVersion">…</span></span>
       </div>
     </div>
@@ -56,7 +56,7 @@
       <div class="flex h-14 items-center gap-3 px-4">
         <svg class="size-8 shrink-0" viewBox="0 0 256 256" aria-hidden="true" data-logo></svg>
         <div class="font-display text-[15px] font-semibold tracking-tight">Thermal Bridge</div>
-        <button class="btn btn-ghost btn-sm btn-icon ml-auto" data-action="cycleTheme" aria-label="Change theme" data-theme-icon></button>
+        <button class="btn btn-ghost btn-sm btn-icon ml-auto" data-action="cycleTheme" aria-label="Mudar tema" data-theme-icon></button>
       </div>
       <nav class="flex gap-1 overflow-x-auto px-3 pb-2" id="topNav" aria-label="Main"></nav>
     </header>
@@ -66,7 +66,7 @@
 
         <!-- Page heading -->
         <div>
-          <h1 class="font-display text-2xl font-semibold tracking-tight" id="pageTitle">Overview</h1>
+          <h1 class="font-display text-2xl font-semibold tracking-tight" id="pageTitle">Visão geral</h1>
           <p class="mt-1 text-fg-2" id="pageSubtitle"></p>
         </div>
 
@@ -80,13 +80,13 @@
                 <svg class="relative size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
               </div>
               <div class="min-w-0">
-                <div class="font-display text-lg font-semibold tracking-tight" id="sbTitle">Checking…</div>
+                <div class="font-display text-lg font-semibold tracking-tight" id="sbTitle">Verificando…</div>
                 <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-fg-2" id="sbSub"></div>
               </div>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button class="btn btn-secondary" data-action="openDiscover"><span data-icon="search"></span>Detect printers</button>
-              <button class="btn btn-primary" data-action="printTestPage"><span data-icon="printer"></span>Print test page</button>
+              <button class="btn btn-secondary" data-action="openDiscover"><span data-icon="search"></span>Detectar impr.</button>
+              <button class="btn btn-primary" data-action="printTestPage"><span data-icon="printer"></span>Imprimir teste</button>
             </div>
           </div>
         </section>
@@ -103,10 +103,10 @@
             <section class="card lg:col-span-3">
               <div class="card-head">
                 <div>
-                  <h2 class="card-title">Printers</h2>
-                  <p class="card-sub">What each printer is for, and whether it can print now</p>
+                  <h2 class="card-title">Impressoras</h2>
+                  <p class="card-sub">Função de cada impressora e status atual</p>
                 </div>
-                <button class="btn btn-ghost btn-sm" data-nav="printers">Manage<span data-icon="chevron"></span></button>
+                <button class="btn btn-ghost btn-sm" data-nav="printers">Gerir<span data-icon="chevron"></span></button>
               </div>
               <ul class="divide-y divide-line" id="overviewPrinters"></ul>
             </section>
@@ -114,10 +114,10 @@
             <section class="card lg:col-span-2">
               <div class="card-head">
                 <div>
-                  <h2 class="card-title">Queue</h2>
-                  <p class="card-sub" id="overviewQueueState">Jobs waiting, printing and done</p>
+                  <h2 class="card-title">Fila</h2>
+                  <p class="card-sub" id="overviewQueueState">Na fila, imprimindo e feitos</p>
                 </div>
-                <button class="btn btn-ghost btn-sm" data-nav="jobs">Jobs<span data-icon="chevron"></span></button>
+                <button class="btn btn-ghost btn-sm" data-nav="jobs">Filas<span data-icon="chevron"></span></button>
               </div>
               <div class="p-5" id="overviewQueue"></div>
             </section>
@@ -126,14 +126,14 @@
           <section class="card">
             <div class="card-head">
               <div>
-                <h2 class="card-title">Recent jobs</h2>
-                <p class="card-sub">The last five things sent to print</p>
+                <h2 class="card-title">Recentes</h2>
+                <p class="card-sub">Últimos cinco envios para impressão</p>
               </div>
-              <button class="btn btn-ghost btn-sm" data-nav="jobs">All jobs<span data-icon="chevron"></span></button>
+              <button class="btn btn-ghost btn-sm" data-nav="jobs">Ver tudo<span data-icon="chevron"></span></button>
             </div>
             <div class="overflow-x-auto">
               <table class="tbl">
-                <thead><tr><th>Job</th><th>Printer</th><th>Type</th><th>Status</th><th class="text-right">Sent</th></tr></thead>
+                <thead><tr><th>Envio</th><th>Impr.</th><th>Tipo</th><th>Status</th><th class="text-right">Hora</th></tr></thead>
                 <tbody id="overviewJobs"></tbody>
               </table>
             </div>
@@ -145,9 +145,9 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap gap-2" id="printerSummary"></div>
             <div class="flex flex-wrap gap-2">
-              <button class="btn btn-ghost" data-action="refreshPrinters"><span data-icon="refresh"></span>Refresh</button>
-              <button class="btn btn-secondary" data-action="openAddPrinter"><span data-icon="plus"></span>Add manually</button>
-              <button class="btn btn-primary" data-action="openDiscover"><span data-icon="search"></span>Detect printers</button>
+              <button class="btn btn-ghost" data-action="refreshPrinters"><span data-icon="refresh"></span>Atualizar</button>
+              <button class="btn btn-secondary" data-action="openAddPrinter"><span data-icon="plus"></span>Adicionar</button>
+              <button class="btn btn-primary" data-action="openDiscover"><span data-icon="search"></span>Detectar impr.</button>
             </div>
           </div>
           <div class="grid gap-4" id="printerCards"></div>
@@ -158,12 +158,12 @@
           <section class="card">
             <div class="card-head">
               <div>
-                <h2 class="card-title">Queue</h2>
-                <p class="card-sub" id="queueState">Jobs are printed in the order they arrive</p>
+                <h2 class="card-title">Fila</h2>
+                <p class="card-sub" id="queueState">Impressões em ordem de chegada</p>
               </div>
               <div class="flex flex-wrap gap-2">
-                <button class="btn btn-secondary btn-sm" data-action="toggleQueue" id="btnQueueToggle"><span data-icon="pause"></span>Pause printing</button>
-                <button class="btn btn-danger btn-sm" data-action="clearFailedJobs"><span data-icon="trash"></span>Clear failed</button>
+                <button class="btn btn-secondary btn-sm" data-action="toggleQueue" id="btnQueueToggle"><span data-icon="pause"></span>Pausar fila</button>
+                <button class="btn btn-danger btn-sm" data-action="clearFailedJobs"><span data-icon="trash"></span>Limpar falhas</button>
               </div>
             </div>
             <div class="p-5" id="queueStats"></div>
@@ -172,16 +172,16 @@
           <section class="card">
             <div class="card-head">
               <div class="seg" role="tablist" id="jobFilters">
-                <button class="seg-item" role="tab" aria-selected="true" data-filter="">All</button>
-                <button class="seg-item" role="tab" aria-selected="false" data-filter="failed,dead_letter" id="jobFilterProblem">Needs attention</button>
-                <button class="seg-item" role="tab" aria-selected="false" data-filter="pending,queued,retry_scheduled">Waiting</button>
-                <button class="seg-item" role="tab" aria-selected="false" data-filter="completed">Printed</button>
+                <button class="seg-item" role="tab" aria-selected="true" data-filter="">Todos</button>
+                <button class="seg-item" role="tab" aria-selected="false" data-filter="failed,dead_letter" id="jobFilterProblem">Com atenção</button>
+                <button class="seg-item" role="tab" aria-selected="false" data-filter="pending,queued,retry_scheduled">Na fila</button>
+                <button class="seg-item" role="tab" aria-selected="false" data-filter="completed">Feitos</button>
               </div>
-              <button class="btn btn-ghost btn-sm" data-action="loadJobs"><span data-icon="refresh"></span>Refresh</button>
+              <button class="btn btn-ghost btn-sm" data-action="loadJobs"><span data-icon="refresh"></span>Atualizar</button>
             </div>
             <div class="overflow-x-auto">
               <table class="tbl">
-                <thead><tr><th>Job</th><th>Printer</th><th>Type</th><th>Status</th><th>Sent</th><th></th></tr></thead>
+                <thead><tr><th>Envio</th><th>Impr.</th><th>Tipo</th><th>Status</th><th>Hora</th><th></th></tr></thead>
                 <tbody id="jobsTable"></tbody>
               </table>
             </div>
@@ -193,16 +193,16 @@
           <div class="callout callout-info">
             <span data-icon="shield" class="text-fg-3"></span>
             <div class="text-fg-2">
-              When a website tries to print, it appears here and at the top of every page with <strong class="text-fg">Allow</strong> and <strong class="text-fg">Block</strong>.
-              Pages on this computer (localhost) and on your local network can always print.
+              Quando um site tentar imprimir, ele aparece aqui e no topo com <strong class="text-fg">Permitir</strong> e <strong class="text-fg">Bloquear</strong>.
+              Páginas neste PC (localhost) e na rede local sempre podem imprimir.
             </div>
           </div>
 
           <section class="card" id="pendingCard" hidden>
             <div class="card-head">
               <div>
-                <h2 class="card-title">Asking to print</h2>
-                <p class="card-sub">Allow a site only if it is your POS or ordering website</p>
+                <h2 class="card-title">Pedindo acesso</h2>
+                <p class="card-sub">Permita apenas se for o seu PDV ou site de pedidos</p>
               </div>
             </div>
             <ul class="divide-y divide-line" id="pendingList"></ul>
@@ -211,23 +211,23 @@
           <section class="card">
             <div class="card-head">
               <div>
-                <h2 class="card-title">Add a website</h2>
-                <p class="card-sub">For a site that has not tried to print yet</p>
+                <h2 class="card-title">Adicionar site</h2>
+                <p class="card-sub">Para um site que ainda não tentou imprimir</p>
               </div>
             </div>
             <form class="flex flex-wrap gap-2 p-5" id="addOriginForm">
-              <input class="input max-w-md flex-1 font-mono" id="newOrigin" placeholder="https://pos.example.com" autocomplete="off" spellcheck="false" aria-label="Website address">
-              <button class="btn btn-primary" type="submit"><span data-icon="plus"></span>Allow website</button>
+              <input class="input max-w-md flex-1 font-mono" id="newOrigin" placeholder="https://pos.example.com" autocomplete="off" spellcheck="false" aria-label="Endereço do site">
+              <button class="btn btn-primary" type="submit"><span data-icon="plus"></span>Permitir site</button>
             </form>
           </section>
 
           <div class="grid gap-5 lg:grid-cols-2">
             <section class="card">
-              <div class="card-head"><h2 class="card-title">Allowed</h2><span class="chip" id="allowedCount">0</span></div>
+              <div class="card-head"><h2 class="card-title">Permitidos</h2><span class="chip" id="allowedCount">0</span></div>
               <ul class="divide-y divide-line" id="allowedList"></ul>
             </section>
             <section class="card">
-              <div class="card-head"><h2 class="card-title">Blocked</h2><span class="chip" id="blockedCount">0</span></div>
+              <div class="card-head"><h2 class="card-title">Bloqueados</h2><span class="chip" id="blockedCount">0</span></div>
               <ul class="divide-y divide-line" id="blockedList"></ul>
             </section>
           </div>
@@ -238,26 +238,26 @@
           <section class="card">
             <div class="card-head">
               <div>
-                <h2 class="card-title">Database backup</h2>
-                <p class="card-sub" id="backupHint">Paths, retention and the daily schedule are set in the POS under Server Management → Backups. This page runs and restores them on this computer.</p>
+                <h2 class="card-title">Backup do banco</h2>
+                <p class="card-sub" id="backupHint">Caminhos, retenção e agenda diária são definidos no PDV em Backups. Esta página executa e restaura neste PC.</p>
               </div>
-              <button class="btn btn-primary btn-sm" data-action="runBackupNow"><span data-icon="play"></span>Run backup now</button>
+              <button class="btn btn-primary btn-sm" data-action="runBackupNow"><span data-icon="play"></span>Fazer backup</button>
             </div>
             <div class="grid grid-cols-2 gap-3 p-5 lg:grid-cols-4" id="backupStats"></div>
           </section>
           <section class="card">
-            <div class="card-head"><h2 class="card-title">Available backups</h2></div>
-            <div class="p-5" id="backupList"><p class="text-fg-3">Loading…</p></div>
+            <div class="card-head"><h2 class="card-title">Backups disponíveis</h2></div>
+            <div class="p-5" id="backupList"><p class="text-fg-3">Carregando…</p></div>
           </section>
         </div>
 
         <!-- ═══ SETTINGS ═══ -->
         <div class="page space-y-5" id="page-settings" hidden>
           <div class="seg" role="tablist" id="settingsTabs">
-            <button class="seg-item" role="tab" aria-selected="true" data-tab="general">General</button>
-            <button class="seg-item" role="tab" aria-selected="false" data-tab="connection">Connection</button>
-            <button class="seg-item" role="tab" aria-selected="false" data-tab="security">Security</button>
-            <button class="seg-item" role="tab" aria-selected="false" data-tab="about">About</button>
+            <button class="seg-item" role="tab" aria-selected="true" data-tab="general">Geral</button>
+            <button class="seg-item" role="tab" aria-selected="false" data-tab="connection">Conexão</button>
+            <button class="seg-item" role="tab" aria-selected="false" data-tab="security">Segurança</button>
+            <button class="seg-item" role="tab" aria-selected="false" data-tab="about">Sobre</button>
           </div>
 
           <!-- General -->
@@ -265,20 +265,20 @@
             <section class="card divide-y divide-line">
               <div class="flex items-center justify-between gap-6 px-5 py-4" id="startupRow" hidden>
                 <div>
-                  <div class="font-medium">Start with Windows</div>
-                  <div class="mt-0.5 text-[13px] text-fg-3">Keep this on so printing works after a restart without anyone opening the app.</div>
+                  <div class="font-medium">Iniciar com Windows</div>
+                  <div class="mt-0.5 text-[13px] text-fg-3">Mantém a impressão ativa após reiniciar sem precisar abrir o app.</div>
                 </div>
-                <label class="switch"><input type="checkbox" id="startupToggle" aria-label="Start with Windows"><span></span></label>
+                <label class="switch"><input type="checkbox" id="startupToggle" aria-label="Iniciar com Windows"><span></span></label>
               </div>
               <div class="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
                 <div>
-                  <div class="font-medium">Appearance</div>
-                  <div class="mt-0.5 text-[13px] text-fg-3">System follows your Windows light or dark setting.</div>
+                  <div class="font-medium">Aparência</div>
+                  <div class="mt-0.5 text-[13px] text-fg-3">Sistema segue o tema claro ou escuro do Windows.</div>
                 </div>
                 <div class="seg" role="radiogroup" id="themeChoice">
-                  <button class="seg-item" role="radio" data-theme-choice="system" aria-selected="false"><span data-icon="monitor"></span>System</button>
-                  <button class="seg-item" role="radio" data-theme-choice="light" aria-selected="false"><span data-icon="sun"></span>Light</button>
-                  <button class="seg-item" role="radio" data-theme-choice="dark" aria-selected="false"><span data-icon="moon"></span>Dark</button>
+                  <button class="seg-item" role="radio" data-theme-choice="system" aria-selected="false"><span data-icon="monitor"></span>Sistema</button>
+                  <button class="seg-item" role="radio" data-theme-choice="light" aria-selected="false"><span data-icon="sun"></span>Claro</button>
+                  <button class="seg-item" role="radio" data-theme-choice="dark" aria-selected="false"><span data-icon="moon"></span>Escuro</button>
                 </div>
               </div>
             </section>
@@ -286,13 +286,13 @@
             <section class="card" id="updatesCard">
               <div class="card-head">
                 <div>
-                  <h2 class="card-title">Updates</h2>
-                  <p class="card-sub">Checked only when you click. Nothing is sent about you or your printers.</p>
+                  <h2 class="card-title">Atualizações</h2>
+                  <p class="card-sub">Verificado só ao clicar. Nada é enviado sobre você ou impressoras.</p>
                 </div>
-                <button class="btn btn-secondary btn-sm" data-action="checkForUpdates" id="btnCheckUpdates"><span data-icon="refresh"></span>Check for updates</button>
+                <button class="btn btn-secondary btn-sm" data-action="checkForUpdates" id="btnCheckUpdates"><span data-icon="refresh"></span>Buscar atualiz.</button>
               </div>
               <div class="p-5" id="updateStatus">
-                <p class="text-fg-2">You are on version <span class="font-medium text-fg" data-version>…</span>.</p>
+                <p class="text-fg-2">Você está na versão <span class="font-medium text-fg" data-version>…</span>.</p>
               </div>
             </section>
           </div>
@@ -302,21 +302,21 @@
             <section class="card">
               <div class="card-head">
                 <div>
-                  <h2 class="card-title">Server</h2>
-                  <p class="card-sub">Where web apps reach Thermal Bridge on this computer</p>
+                  <h2 class="card-title">Servidor</h2>
+                  <p class="card-sub">Onde apps web acessam o Thermal Bridge neste PC</p>
                 </div>
-                <button class="btn btn-primary btn-sm" data-action="saveServerConfig">Save changes</button>
+                <button class="btn btn-primary btn-sm" data-action="saveServerConfig">Salvar</button>
               </div>
               <div class="grid gap-5 p-5 sm:grid-cols-2">
                 <div>
-                  <label class="label" for="cfgHost">Listen address</label>
+                  <label class="label" for="cfgHost">Endereço</label>
                   <input class="input font-mono" type="text" id="cfgHost" placeholder="127.0.0.1">
-                  <p class="hint">127.0.0.1 keeps it on this computer only.</p>
+                  <p class="hint">127.0.0.1 mantém apenas neste PC.</p>
                 </div>
                 <div>
-                  <label class="label" for="cfgPort">Port</label>
+                  <label class="label" for="cfgPort">Porta</label>
                   <input class="input font-mono" type="number" id="cfgPort" placeholder="9100">
-                  <p class="hint" id="activePortNote">Takes effect after a restart.</p>
+                  <p class="hint" id="activePortNote">Valerá após reiniciar.</p>
                 </div>
               </div>
             </section>
@@ -327,26 +327,26 @@
             <section class="card">
               <div class="card-head">
                 <div>
-                  <h2 class="card-title">Access</h2>
-                  <p class="card-sub">Applied immediately, no restart needed</p>
+                  <h2 class="card-title">Acesso</h2>
+                  <p class="card-sub">Aplicado na hora, sem reiniciar</p>
                 </div>
-                <button class="btn btn-primary btn-sm" data-action="saveSecurityConfig">Save changes</button>
+                <button class="btn btn-primary btn-sm" data-action="saveSecurityConfig">Salvar</button>
               </div>
               <div class="grid gap-5 p-5 sm:grid-cols-2">
                 <div>
-                  <label class="label" for="cfgApiKey">API key</label>
-                  <input class="input font-mono" type="text" id="cfgApiKey" placeholder="Leave blank to turn off" autocomplete="off" spellcheck="false">
-                  <p class="hint">Web apps send it in the X-API-Key header. The dashboard picks it up by itself.</p>
+                  <label class="label" for="cfgApiKey">Chave API</label>
+                  <input class="input font-mono" type="text" id="cfgApiKey" placeholder="Deixe vazio para desligar" autocomplete="off" spellcheck="false">
+                  <p class="hint">Apps web enviam no header X-API-Key. O painel já usa sozinho.</p>
                 </div>
                 <div>
-                  <label class="label" for="cfgRateLimit">Requests per minute</label>
+                  <label class="label" for="cfgRateLimit">Req. por minuto</label>
                   <input class="input font-mono" type="number" id="cfgRateLimit" placeholder="120">
-                  <p class="hint">Per website. Raise it only for very busy sites.</p>
+                  <p class="hint">Por site. Aumente só para sites muito intensos.</p>
                 </div>
                 <div class="sm:col-span-2">
-                  <label class="label" for="cfgOrigins">Allowed websites (advanced)</label>
+                  <label class="label" for="cfgOrigins">Sites permitidos (avançado)</label>
                   <input class="input font-mono" type="text" id="cfgOrigins" placeholder="https://pos.example.com, https://*.example.com" spellcheck="false">
-                  <p class="hint">Comma-separated. Wildcards such as https://*.example.com work here. Avoid “*” on its own: it lets any website you visit print. The Websites page manages the same list one site at a time.</p>
+                  <p class="hint">Separado por vírgula. Curingas como https://*.example.com funcionam. Evite “*” sozinho. A página Sites gere um por vez.</p>
                 </div>
               </div>
             </section>
@@ -359,7 +359,7 @@
                 <svg class="size-16 shrink-0" viewBox="0 0 256 256" aria-hidden="true" data-logo></svg>
                 <div class="min-w-0 flex-1">
                   <div class="font-display text-xl font-semibold tracking-tight">Thermal Bridge</div>
-                  <div class="text-fg-2">Silent receipt printing for web apps · by XenithPulse</div>
+                  <div class="text-fg-2">Impressão silenciosa de recibos · por XenithPulse</div>
                   <div class="mt-2 flex flex-wrap gap-2" id="aboutChips"></div>
                 </div>
                 <div class="flex flex-wrap gap-2" id="aboutLinks"></div>
@@ -367,14 +367,14 @@
               <dl class="grid border-t border-line text-[13px] sm:grid-cols-[180px_1fr]" id="appAbout"></dl>
             </section>
             <section class="card">
-              <div class="card-head"><h2 class="card-title">System</h2></div>
+              <div class="card-head"><h2 class="card-title">Sistema</h2></div>
               <div class="grid grid-cols-2 gap-3 p-5 lg:grid-cols-5" id="systemStats"></div>
             </section>
           </div>
         </div>
 
         <footer class="pt-4 pb-2 text-center text-xs text-fg-3">
-          Thermal Bridge by XenithPulse · Web apps print to <span class="font-mono" id="footerUrl">http://127.0.0.1:9100</span>
+          Thermal Bridge por XenithPulse · Apps web imprimem em <span class="font-mono" id="footerUrl">http://127.0.0.1:9100</span>
         </footer>
       </div>
     </main>
@@ -385,35 +385,35 @@
 <dialog class="dlg max-w-4xl" id="discoverDialog" aria-labelledby="discoverTitle">
   <div class="dlg-head">
     <div>
-      <h2 class="font-display text-lg font-semibold" id="discoverTitle">Detect printers</h2>
-      <p class="mt-0.5 text-[13px] text-fg-3">Pick a printer, give it a name, and choose what it is for.</p>
+      <h2 class="font-display text-lg font-semibold" id="discoverTitle">Detectar impr.</h2>
+      <p class="mt-0.5 text-[13px] text-fg-3">Escolha a impressora, dê um nome e defina o uso.</p>
     </div>
-    <button class="btn btn-ghost btn-sm btn-icon" data-close aria-label="Close"><span data-icon="x"></span></button>
+    <button class="btn btn-ghost btn-sm btn-icon" data-close aria-label="Fechar"><span data-icon="x"></span></button>
   </div>
   <div class="dlg-body space-y-6">
     <div class="space-y-3" id="discoverSystem"></div>
     <div>
       <div class="mb-3 flex items-center justify-between gap-3">
-        <div class="section-label">Printers in Windows</div>
-        <button class="btn btn-ghost btn-sm" data-action="rescanDiscover"><span data-icon="refresh"></span>Rescan</button>
+        <div class="section-label">Impressoras no Windows</div>
+        <button class="btn btn-ghost btn-sm" data-action="rescanDiscover"><span data-icon="refresh"></span>Rebuscar</button>
       </div>
       <div class="space-y-3" id="discoverList"></div>
     </div>
     <div>
       <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div class="section-label">Printers on the network</div>
-          <p class="mt-1 text-xs text-fg-3">Sweeps this PC's local network for printers listening on port 9100.</p>
+          <div class="section-label">Impressoras na rede</div>
+          <p class="mt-1 text-xs text-fg-3">Varre a rede local em busca de impressoras na porta 9100.</p>
         </div>
-        <button class="btn btn-ghost btn-sm" data-action="scanNetwork" id="btnScanNetwork"><span data-icon="wifi"></span>Scan network</button>
+        <button class="btn btn-ghost btn-sm" data-action="scanNetwork" id="btnScanNetwork"><span data-icon="wifi"></span>Varrer rede</button>
       </div>
       <div class="space-y-3" id="networkScanResult"></div>
     </div>
   </div>
   <div class="dlg-foot">
-    <span class="mr-auto text-xs text-fg-3">Not sure? Set up automatically picks the best receipt printer.</span>
-    <button class="btn btn-secondary" data-close>Close</button>
-    <button class="btn btn-primary" data-action="autoSetup"><span data-icon="sparkles"></span>Set up automatically</button>
+    <span class="mr-auto text-xs text-fg-3">Em dúvida? Config. automática escolhe a melhor.</span>
+    <button class="btn btn-secondary" data-close>Fechar</button>
+    <button class="btn btn-primary" data-action="autoSetup"><span data-icon="sparkles"></span>Config. automática</button>
   </div>
 </dialog>
 
@@ -421,15 +421,15 @@
 <dialog class="dlg max-w-2xl" id="diagnoseDialog" aria-labelledby="diagnoseTitle">
   <div class="dlg-head">
     <div>
-      <h2 class="font-display text-lg font-semibold" id="diagnoseTitle">Printer details</h2>
-      <p class="mt-0.5 text-[13px] text-fg-3">What Windows reports about this printer, and what can be repaired.</p>
+      <h2 class="font-display text-lg font-semibold" id="diagnoseTitle">Detalhes impr.</h2>
+      <p class="mt-0.5 text-[13px] text-fg-3">O que o Windows informa e o que pode ser reparado.</p>
     </div>
-    <button class="btn btn-ghost btn-sm btn-icon" data-close aria-label="Close"><span data-icon="x"></span></button>
+    <button class="btn btn-ghost btn-sm btn-icon" data-close aria-label="Fechar"><span data-icon="x"></span></button>
   </div>
   <div class="dlg-body" id="diagnoseBody"></div>
   <div class="dlg-foot">
-    <button class="btn btn-secondary" data-close>Close</button>
-    <button class="btn btn-primary" id="diagnoseRepairBtn"><span data-icon="wrench"></span>Repair now</button>
+    <button class="btn btn-secondary" data-close>Fechar</button>
+    <button class="btn btn-primary" id="diagnoseRepairBtn"><span data-icon="wrench"></span>Reparar</button>
   </div>
 </dialog>
 
@@ -437,112 +437,112 @@
 <dialog class="dlg max-w-2xl" id="printerDialog" aria-labelledby="modalTitle">
   <div class="dlg-head">
     <div>
-      <h2 class="font-display text-lg font-semibold" id="modalTitle">Add printer</h2>
-      <p class="mt-0.5 text-[13px] text-fg-3" id="modalSubtitle">Detect printers is quicker for most setups.</p>
+      <h2 class="font-display text-lg font-semibold" id="modalTitle">Add impressora</h2>
+      <p class="mt-0.5 text-[13px] text-fg-3" id="modalSubtitle">Detectar impr. é mais rápido na maioria dos casos.</p>
     </div>
-    <button class="btn btn-ghost btn-sm btn-icon" data-close aria-label="Close"><span data-icon="x"></span></button>
+    <button class="btn btn-ghost btn-sm btn-icon" data-close aria-label="Fechar"><span data-icon="x"></span></button>
   </div>
   <form class="dlg-body space-y-6" id="printerForm" novalidate>
     <input type="hidden" id="editPrinterId">
 
     <div class="grid gap-5 sm:grid-cols-[3fr_2fr]">
       <div>
-        <label class="label" for="pRole">What is this printer for?</label>
+        <label class="label" for="pRole">Qual o uso da impressora?</label>
         <select class="input" id="pRole">
-          <option value="receipt">Receipt: bills and the cash drawer</option>
-          <option value="kitchen">Kitchen (KOT): order tickets</option>
-          <option value="bar">Bar: drink orders</option>
-          <option value="label">Labels: items and packaging</option>
-          <option value="__custom">Something else (enter an ID)…</option>
+          <option value="receipt">Recibo: contas e gaveta</option>
+          <option value="kitchen">Cozinha (KOT): comandas</option>
+          <option value="bar">Bar: pedidos de bebidas</option>
+          <option value="label">Etiqueta: itens e pacotes</option>
+          <option value="__custom">Outro (informar um ID)…</option>
         </select>
-        <input class="input mt-2 font-mono" type="text" id="pId" placeholder="e.g. counter2" hidden>
-        <p class="hint" id="pIdHint">This is the ID the POS sends jobs to. Picking a role sets it for you.</p>
+        <input class="input mt-2 font-mono" type="text" id="pId" placeholder="ex.: caixa2" hidden>
+        <p class="hint" id="pIdHint">ID usado pelo PDV para enviar. Escolher a função define o ID.</p>
       </div>
       <div>
-        <label class="label" for="pName">Display name</label>
-        <input class="input" type="text" id="pName" placeholder="e.g. Front counter">
+        <label class="label" for="pName">Nome exibido</label>
+        <input class="input" type="text" id="pName" placeholder="ex.: Balcão">
       </div>
     </div>
 
     <div>
-      <span class="label">Connection</span>
+      <span class="label">Conexão</span>
       <div class="seg" role="radiogroup" id="pTypeSeg">
-        <button type="button" class="seg-item" role="radio" data-type="usb" aria-selected="true"><span data-icon="usb"></span>USB / Windows printer</button>
-        <button type="button" class="seg-item" role="radio" data-type="network" aria-selected="false"><span data-icon="wifi"></span>Network (IP)</button>
+        <button type="button" class="seg-item" role="radio" data-type="usb" aria-selected="true"><span data-icon="usb"></span>USB / Impressora Windows</button>
+        <button type="button" class="seg-item" role="radio" data-type="network" aria-selected="false"><span data-icon="wifi"></span>Rede (IP)</button>
       </div>
       <input type="hidden" id="pType" value="usb">
     </div>
 
     <div id="usbFields">
-      <label class="label" for="pPrinterName">Which printer?</label>
-      <select class="input" id="pPrinterName"><option value="">Looking for printers…</option></select>
-      <p class="hint">Pick a different printer here to swap the hardware without losing these settings. If the printer moves to another USB port, Thermal Bridge follows it.</p>
+      <label class="label" for="pPrinterName">Qual impressora?</label>
+      <select class="input" id="pPrinterName"><option value="">Buscando impressoras…</option></select>
+      <p class="hint">Escolha outra para trocar o aparelho sem perder ajustes. Se mudar de porta USB, o app acompanha.</p>
     </div>
 
     <div class="space-y-3" id="networkFields" hidden>
       <div class="grid gap-5 sm:grid-cols-[1fr_140px]">
         <div>
-          <label class="label" for="pHost">IP address</label>
+          <label class="label" for="pHost">Endereço IP</label>
           <input class="input font-mono" type="text" id="pHost" placeholder="192.168.1.100" spellcheck="false">
         </div>
         <div>
-          <label class="label" for="pPort">Port</label>
+          <label class="label" for="pPort">Porta</label>
           <input class="input font-mono" type="number" id="pPort" value="9100">
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-3">
-        <button type="button" class="btn btn-secondary btn-sm" data-action="testConnection" id="btnTestConn"><span data-icon="plug"></span>Test connection</button>
-        <span class="text-xs text-fg-3">The IP is on the printer's self-test page. Give it a static address or a DHCP reservation so it does not move.</span>
+        <button type="button" class="btn btn-secondary btn-sm" data-action="testConnection" id="btnTestConn"><span data-icon="plug"></span>Testar conexão</button>
+        <span class="text-xs text-fg-3">O IP sai no autoteste da impressora. Use IP fixo ou reserva DHCP para não mudar.</span>
       </div>
       <div id="testConnResult" hidden></div>
     </div>
 
     <div class="grid gap-5 sm:grid-cols-2">
       <div>
-        <label class="label" for="pWidthPreset">Paper size</label>
+        <label class="label" for="pWidthPreset">Largura papel</label>
         <select class="input" id="pWidthPreset">
-          <option value="48">80 mm (standard receipt)</option>
-          <option value="32">58 mm (narrow)</option>
+          <option value="48">80 mm (recibo padrão)</option>
+          <option value="32">58 mm (estreito)</option>
           <option value="42">76 mm</option>
-          <option value="custom">Custom…</option>
+          <option value="custom">Outro…</option>
         </select>
         <div class="mt-2" id="widthCustomRow" hidden>
-          <label class="label" for="pWidth">Characters per line</label>
+          <label class="label" for="pWidth">Caracteres por linha</label>
           <input class="input font-mono" type="number" id="pWidth" value="48" min="20" max="80">
         </div>
       </div>
       <label class="flex cursor-pointer items-start gap-3 self-end rounded-lg border border-line px-4 py-3 hover:bg-hover/60">
         <input type="checkbox" class="check mt-0.5" id="pDefault">
-        <span><span class="block font-medium">Default printer</span><span class="block text-xs text-fg-3">Used when a job does not name a printer</span></span>
+        <span><span class="block font-medium">Impressora padrão</span><span class="block text-xs text-fg-3">Usada quando o envio não indica qual</span></span>
       </label>
     </div>
 
     <div class="rounded-xl border border-line">
       <div class="flex items-center gap-3 border-b border-line px-4 py-3">
         <span data-icon="drawer" class="text-fg-3"></span>
-        <div class="font-medium">Cash drawer</div>
+        <div class="font-medium">Gaveta</div>
       </div>
       <div class="space-y-4 p-4">
         <div class="flex flex-wrap gap-x-6 gap-y-2">
-          <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" class="check" id="cdEnabled">Drawer is connected to this printer</label>
-          <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" class="check" id="cdOpenOnPrint">Open when a receipt prints</label>
+          <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" class="check" id="cdEnabled">Gaveta ligada nesta impressora</label>
+          <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" class="check" id="cdOpenOnPrint">Abrir ao imprimir recibo</label>
         </div>
         <div class="grid gap-5 sm:grid-cols-2">
           <div>
-            <label class="label" for="cdPin">Connector</label>
+            <label class="label" for="cdPin">Conector</label>
             <select class="input" id="cdPin">
-              <option value="2">Pin 2 (standard)</option>
-              <option value="5">Pin 5 (alternate / second drawer)</option>
+              <option value="2">Pino 2 (padrão)</option>
+              <option value="5">Pino 5 (alternativo / 2ª gaveta)</option>
             </select>
           </div>
           <div>
-            <label class="label" for="cdOnTime">Pulse length (ms)</label>
+            <label class="label" for="cdOnTime">Duração pulso (ms)</label>
             <input class="input font-mono" type="number" id="cdOnTime" value="50" min="10" max="510" step="10">
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-3">
-          <button type="button" class="btn btn-secondary btn-sm" data-action="testDrawerPulse"><span data-icon="drawer"></span>Test drawer now</button>
-          <span class="text-xs text-fg-3">If it does not open, try the other connector or a longer pulse. Some drawers need 100 ms or more.</span>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="testDrawerPulse"><span data-icon="drawer"></span>Testar gaveta</button>
+          <span class="text-xs text-fg-3">Se não abrir, tente o outro conector ou pulso maior (100 ms ou mais).</span>
         </div>
       </div>
     </div>
@@ -550,23 +550,23 @@
     <details class="group rounded-xl border border-line" id="advancedFields">
       <summary class="flex cursor-pointer list-none items-center gap-3 px-4 py-3 select-none">
         <span data-icon="sliders" class="text-fg-3"></span>
-        <span class="font-medium">Printer features</span>
-        <span class="text-xs text-fg-3">Rarely needed</span>
+        <span class="font-medium">Recursos da impr.</span>
+        <span class="text-xs text-fg-3">Raramente usado</span>
         <span data-icon="chevronDown" class="ml-auto text-fg-3 transition-transform group-open:rotate-180"></span>
       </summary>
       <div class="grid grid-cols-2 gap-x-6 gap-y-2.5 border-t border-line p-4 sm:grid-cols-3">
-        <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" class="check" id="capBarcode" checked>Barcode</label>
+        <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" class="check" id="capBarcode" checked>Cód. barras</label>
         <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" class="check" id="capQR">QR code</label>
-        <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" class="check" id="capCut" checked>Auto-cut</label>
-        <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" class="check" id="capCashDrawer" checked>Cash drawer</label>
-        <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" class="check" id="capBold" checked>Bold</label>
-        <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" class="check" id="capUnderline" checked>Underline</label>
+        <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" class="check" id="capCut" checked>Guilhotina</label>
+        <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" class="check" id="capCashDrawer" checked>Gaveta</label>
+        <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" class="check" id="capBold" checked>Negrito</label>
+        <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" class="check" id="capUnderline" checked>Sublinhado</label>
       </div>
     </details>
   </form>
   <div class="dlg-foot">
-    <button class="btn btn-secondary" data-close>Cancel</button>
-    <button class="btn btn-primary" type="submit" form="printerForm"><span data-icon="check"></span>Save printer</button>
+    <button class="btn btn-secondary" data-close>Cancelar</button>
+    <button class="btn btn-primary" type="submit" form="printerForm"><span data-icon="check"></span>Salvar impr.</button>
   </div>
 </dialog>
 
@@ -580,7 +580,7 @@
     </div>
   </div>
   <div class="dlg-foot">
-    <button class="btn btn-secondary" id="confirmCancel">Cancel</button>
+    <button class="btn btn-secondary" id="confirmCancel">Cancelar</button>
     <button class="btn" id="confirmOk">OK</button>
   </div>
 </dialog>
@@ -716,8 +716,8 @@ function hydrateIcons(root = document) {
 
 // The Thermal Bridge mark, in the XenithPulse palette. Same geometry as
 // assets/icon.ico (scripts/make-icon.mjs).
-const LOGO = '<rect x="4" y="4" width="248" height="248" rx="52" fill="#090e0c" stroke="#34d399" stroke-opacity=".22" stroke-width="5"/>'
-  + '<g fill="none" stroke="#34d399" stroke-linecap="round"><path d="M 35.7 112 A 104 104 0 0 1 220.3 112" stroke-width="18"/><path d="M 128 56 V 98" stroke-width="12"/></g>'
+const LOGO = '<rect x="4" y="4" width="248" height="248" rx="52" fill="#090e0c" stroke="#f97316" stroke-opacity=".22" stroke-width="5"/>'
+  + '<g fill="none" stroke="#f97316" stroke-linecap="round"><path d="M 35.7 112 A 104 104 0 0 1 220.3 112" stroke-width="18"/><path d="M 128 56 V 98" stroke-width="12"/></g>'
   + '<path d="M84 98 H172 V214 L161 200 L150 214 L139 200 L128 214 L117 200 L106 214 L95 200 L84 214 Z" fill="#e9f0ed"/>'
   + '<g stroke="#090e0c" stroke-width="10" stroke-linecap="round"><path d="M102 126 H154 M102 150 H154 M102 174 H136"/></g>';
 
@@ -876,12 +876,12 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () 
 // ── Navigation ────────────────────────────────────────────────────────────────
 
 const PAGES = {
-  overview: { title: 'Overview', subtitle: 'Whether printing works right now, at a glance.', icon: 'overview' },
-  printers: { title: 'Printers', subtitle: 'Each printer, what it is for, and how to fix it when it is not ready.', icon: 'printer' },
-  jobs: { title: 'Jobs', subtitle: 'Everything sent to print, and anything that did not make it.', icon: 'jobs' },
-  websites: { title: 'Websites', subtitle: 'Which websites may print through this computer.', icon: 'globe' },
-  backup: { title: 'Backup', subtitle: 'Database backups for the POS on this computer.', icon: 'database' },
-  settings: { title: 'Settings', subtitle: 'Startup, updates, connection and security.', icon: 'settings' }
+  overview: { title: 'Visão geral', subtitle: 'Se a impressão está funcionando agora, em um relance.', icon: 'overview' },
+  printers: { title: 'Impressoras', subtitle: 'Cada impressora, sua função e como corrigir se falhar.', icon: 'printer' },
+  jobs: { title: 'Filas', subtitle: 'Tudo que foi enviado e o que não pôde ser impresso.', icon: 'jobs' },
+  websites: { title: 'Sites', subtitle: 'Quais sites podem imprimir através deste computador.', icon: 'globe' },
+  backup: { title: 'Backup', subtitle: 'Backups do banco de dados do PDV neste computador.', icon: 'database' },
+  settings: { title: 'Ajustes', subtitle: 'Inicialização, atualizações, conexão e segurança.', icon: 'settings' }
 };
 
 // showBackup stays null until /api/app/info says which mode this is.
@@ -1037,21 +1037,21 @@ function renderStatusBanner(d) {
   let tone, title, meta;
   if (!d) {
     tone = 'bad';
-    title = 'Not responding';
-    meta = '<span>Thermal Bridge is restarting or has stopped. This page reconnects by itself.</span>';
+    title = 'Sem resposta';
+    meta = '<span>Thermal Bridge está reiniciando ou parado. Reconectando…</span>';
   } else {
     const port = d.port || new URL(API).port || 9100;
     const p = d.printers || { total: 0, online: 0 };
     tone = p.total === 0 ? 'warn' : d.status === 'healthy' ? 'ok' : d.status === 'degraded' ? 'warn' : 'bad';
-    title = d.status === 'healthy' ? 'Ready to print' : d.status === 'degraded' ? 'Running with problems' : 'Not printing';
-    if (p.total === 0) title = 'Running · no printers yet';
+    title = d.status === 'healthy' ? 'Pronto p/ imprimir' : d.status === 'degraded' ? 'Rodando c/ alertas' : 'Sem imprimir';
+    if (p.total === 0) title = 'Rodando · sem impressora';
     const printers = p.total === 0
-      ? 'Click “Detect printers” to find your receipt printer'
-      : `${p.online} of ${p.total} printer${p.total === 1 ? '' : 's'} online`;
+      ? 'Clique em “Detectar impr.” para achar sua impressora'
+      : `${p.online} de ${p.total} impressora${p.total === 1 ? '' : 's'} online`;
     const url = `http://127.0.0.1:${port}`;
     meta = `<span class="inline-flex items-center gap-1.5">${icon('printer', 'size-3.5 text-fg-3')}${esc(printers)}</span>
-      <span class="inline-flex flex-wrap items-center gap-x-1.5">${icon('globe', 'size-3.5 text-fg-3')}Web apps print to
-        <button class="inline-flex items-center gap-1 rounded-md px-1 font-mono text-fg hover:bg-hover" data-action="copyUrl" data-url="${esc(url)}" title="Copy">${esc(url)}${icon('copy', 'size-3 text-fg-3')}</button></span>`;
+      <span class="inline-flex flex-wrap items-center gap-x-1.5">${icon('globe', 'size-3.5 text-fg-3')}Apps web em
+        <button class="inline-flex items-center gap-1 rounded-md px-1 font-mono text-fg hover:bg-hover" data-action="copyUrl" data-url="${esc(url)}" title="Copiar">${esc(url)}${icon('copy', 'size-3 text-fg-3')}</button></span>`;
     $('footerUrl').textContent = url;
   }
   const t = BANNER_TONES[tone];
@@ -1072,12 +1072,12 @@ function renderOverviewStats() {
   const printed = __queue ? __queue.queue.completed : null;
   const failed = __queue ? (__queue.queue.failed || 0) : (h.queue && h.queue.failed) || 0;
   setHTML('overviewStats', [
-    statTile('Printers online', `${p.online}<span class="text-base font-medium text-fg-3">/${p.total}</span>`,
-      p.total === 0 ? 'None set up yet' : p.online === p.total ? 'All ready' : `${p.total - p.online} not ready`,
+    statTile('Impr. online', `${p.online}<span class="text-base font-medium text-fg-3">/${p.total}</span>`,
+      p.total === 0 ? 'Nenhuma ainda' : p.online === p.total ? 'Todas prontas' : `${p.total - p.online} indisponível`,
       'printer', p.total === 0 ? '' : p.online === p.total ? 'ok' : 'warn'),
-    statTile('Waiting to print', String(waiting), waiting ? 'In the queue now' : 'Nothing queued', 'layers', waiting ? 'info' : ''),
-    statTile('Printed', printed == null ? '…' : String(printed), failed ? `${failed} failed` : 'No failures', 'checkCircle', failed ? 'bad' : 'ok'),
-    statTile('Running for', esc(formatUptime(h.uptime || 0)), h.mode === 'service' ? 'As a Windows service' : 'Since it last started', 'clock')
+    statTile('Na fila', String(waiting), waiting ? 'Na fila agora' : 'Nada na fila', 'layers', waiting ? 'info' : ''),
+    statTile('Impressos', printed == null ? '…' : String(printed), failed ? `${failed} falhas` : 'Sem falhas', 'checkCircle', failed ? 'bad' : 'ok'),
+    statTile('Ativo há', esc(formatUptime(h.uptime || 0)), h.mode === 'service' ? 'Como serviço Windows' : 'Desde que iniciou', 'clock')
   ].join(''));
 }
 
@@ -1389,10 +1389,10 @@ async function installUpdate() {
 
 function queueBar(q) {
   const parts = [
-    ['Printed', q.completed || 0, 'bg-ok'],
-    ['Printing', q.processing || 0, 'bg-info'],
-    ['Waiting', q.pending || 0, 'bg-warn'],
-    ['Failed', q.failed || 0, 'bg-bad']
+    ['Impressos', q.completed || 0, 'bg-ok'],
+    ['Imprimindo', q.processing || 0, 'bg-info'],
+    ['Na fila', q.pending || 0, 'bg-warn'],
+    ['Falhas', q.failed || 0, 'bg-bad']
   ];
   const total = parts.reduce((s, p) => s + p[1], 0);
   const bar = total
@@ -1412,23 +1412,23 @@ function renderQueue(d) {
 
   setHTML('overviewQueue', `${bar}<div class="mt-4 grid gap-2.5 text-[13px]">${legend}</div>`);
   setHTML('overviewQueueState', paused
-    ? `<span class="text-warn">Printing is paused</span>`
-    : 'Jobs waiting, printing and done');
+    ? `<span class="text-warn">Impressão pausada</span>`
+    : 'Na fila, imprimindo e feitos');
 
   setHTML('queueStats', `
-    ${paused ? `<div class="callout callout-warn mb-5"><span class="text-warn">${icon('pause')}</span><div><div class="font-medium">Printing is paused</div><div class="text-fg-2">New jobs are kept in the queue and print when you resume.</div></div></div>` : ''}
+    ${paused ? `<div class="callout callout-warn mb-5"><span class="text-warn">${icon('pause')}</span><div><div class="font-medium">Impressão pausada</div><div class="text-fg-2">Novos envios ficam na fila e imprimem ao retomar.</div></div></div>` : ''}
     <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-      ${[['Waiting', q.pending, 'text-warn'], ['Printing', q.processing, 'text-info'], ['Printed', q.completed, 'text-ok'], ['Failed', q.failed, 'text-bad']].map(([l, v, c]) => `
+      ${[['Na fila', q.pending, 'text-warn'], ['Imprimindo', q.processing, 'text-info'], ['Impressos', q.completed, 'text-ok'], ['Falhas', q.failed, 'text-bad']].map(([l, v, c]) => `
         <div class="rounded-lg border border-line px-4 py-3">
           <div class="text-xs font-medium text-fg-2">${l}</div>
           <div class="mt-1 font-display text-xl font-semibold tabular-nums ${v ? c : ''}">${v}</div>
         </div>`).join('')}
     </div>
     <div class="mt-5">${bar}</div>`);
-  $('queueState').textContent = paused ? 'Paused. Jobs wait until you resume.' : 'Jobs are printed in the order they arrive';
+  $('queueState').textContent = paused ? 'Pausada. Envios aguardam até retomar.' : 'Impressões em ordem de chegada';
 
   const btn = $('btnQueueToggle');
-  setHTML(btn, paused ? `${icon('play')}Resume printing` : `${icon('pause')}Pause printing`);
+  setHTML(btn, paused ? `${icon('play')}Retomar fila` : `${icon('pause')}Pausar fila`);
   btn.className = paused ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
   renderOverviewStats();
 }
@@ -1487,16 +1487,17 @@ async function loadSystemInfo() {
 
 // ── Jobs ──────────────────────────────────────────────────────────────────────
 
+const TEMPLATE_LABELS = { receipt: 'Recibo', kot: 'Cozinha', invoice: 'Fatura', test: 'Teste', label: 'Etiqueta', raw: 'Bruto' };
 const JOB_STATUS = {
-  pending: ['Waiting', 'badge-warn'],
-  queued: ['Queued', 'badge-warn'],
-  processing: ['Printing', 'badge-info'],
-  printing: ['Printing', 'badge-info'],
-  completed: ['Printed', 'badge-ok'],
-  failed: ['Failed', 'badge-bad'],
-  retry_scheduled: ['Retrying', 'badge-warn'],
-  cancelled: ['Cancelled', 'badge-neutral'],
-  dead_letter: ['Gave up', 'badge-bad']
+  pending: ['Na fila', 'badge-warn'],
+  queued: ['Na fila', 'badge-warn'],
+  processing: ['Imprimindo', 'badge-info'],
+  printing: ['Imprimindo', 'badge-info'],
+  completed: ['Impresso', 'badge-ok'],
+  failed: ['Falhou', 'badge-bad'],
+  retry_scheduled: ['Tentando', 'badge-warn'],
+  cancelled: ['Cancelado', 'badge-neutral'],
+  dead_letter: ['Desistiu', 'badge-bad']
 };
 
 // Which statuses the Jobs page is showing. Empty means every status, which is
@@ -1509,10 +1510,10 @@ function renderJobRows(jobs, full) {
     // Say which list is empty. "No jobs" under a filter would read as
     // "nothing has happened" when it means "nothing matched".
     const [title, text] = !full || !__jobFilter
-      ? ['No jobs yet', 'Jobs appear here as soon as a web app sends something to print.']
+      ? ['Sem envios ainda', 'Os envios aparecem aqui assim que um app web imprimir.']
       : __jobFilter.startsWith('failed')
-        ? ['Nothing needs attention', 'No failed or abandoned jobs.']
-        : ['No jobs with this status', ''];
+        ? ['Nada com atenção', 'Nenhum envio com falha ou abandonado.']
+        : ['Nenhum envio com este status', ''];
     return `<tr class="hover:bg-transparent"><td colspan="${full ? 6 : 5}" class="p-0">${emptyState('jobs', title, text)}</td></tr>`;
   }
   return jobs.map((j) => {
@@ -1522,15 +1523,15 @@ function renderJobRows(jobs, full) {
     // than making someone open the log file.
     const err = j.lastError || j.error;
     const errRow = err && full ? `<div class="mt-1.5 max-w-md text-xs leading-relaxed text-bad">${esc(err)}</div>` : '';
-    const attempts = (j.attempts ?? 0) > 1 ? `<span class="ml-2 text-[11px] text-fg-3">attempt ${esc(j.attempts)}</span>` : '';
+    const attempts = (j.attempts ?? 0) > 1 ? `<span class="ml-2 text-[11px] text-fg-3">tentativa ${esc(j.attempts)}</span>` : '';
     const created = new Date(j.createdAt);
     return `<tr>
       <td class="font-mono text-xs text-fg-3">${esc(String(j.id).substring(0, 8))}</td>
       <td class="font-medium">${esc(j.printerId)}</td>
-      <td class="text-fg-2">${esc(j.templateType)}</td>
+      <td class="text-fg-2">${esc(TEMPLATE_LABELS[j.templateType] || j.templateType)}</td>
       <td><span class="badge ${cls}" title="${esc(j.status)}">${esc(label)}</span>${attempts}${errRow}</td>
       <td class="whitespace-nowrap text-xs text-fg-3 ${full ? '' : 'text-right'}" title="${esc(created.toLocaleString())}">${esc(formatAgo(j.createdAt))}</td>
-      ${full ? `<td class="text-right">${canRetry ? `<button class="btn btn-secondary btn-sm" data-action="retryJob" data-id="${esc(j.id)}">${icon('refresh')}Retry</button>` : ''}</td>` : ''}
+      ${full ? `<td class="text-right">${canRetry ? `<button class="btn btn-secondary btn-sm" data-action="retryJob" data-id="${esc(j.id)}">${icon('refresh')}Tentar</button>` : ''}</td>` : ''}
     </tr>`;
   }).join('');
 }
@@ -1557,10 +1558,10 @@ async function refreshProblemCount() {
     const n = (d.jobs || []).length;
     setHTML('jobFilterProblem', n > 0
       ? `Needs attention <span class="rounded-full bg-bad px-1.5 text-[10px] leading-4 font-semibold text-white">${n > 99 ? '99+' : n}</span>`
-      : 'Needs attention');
+      : 'Com atenção');
     setCount('jobs', n);
   } catch {
-    setHTML('jobFilterProblem', 'Needs attention');
+    setHTML('jobFilterProblem', 'Com atenção');
   }
 }
 
@@ -1583,17 +1584,17 @@ async function retryJob(id) {
 
 // ── Printers ──────────────────────────────────────────────────────────────────
 
-const ROLE_LABELS = { receipt: 'Receipts & bills', kitchen: 'Kitchen tickets', bar: 'Bar orders', label: 'Labels' };
+const ROLE_LABELS = { receipt: 'Recibos e contas', kitchen: 'Cozinha (KOT)', bar: 'Pedidos bar', label: 'Etiquetas' };
 
 // Plain words instead of internal status names.
 const PRINTER_STATUS = {
-  online: ['Ready', 'badge-ok', 'ok'],
-  offline: ['Not connected', 'badge-bad', 'bad'],
-  error: ['Needs attention', 'badge-warn', 'warn'],
-  paper_out: ['Out of paper', 'badge-warn', 'warn'],
-  cover_open: ['Cover open', 'badge-warn', 'warn'],
-  busy: ['Printing', 'badge-info', 'info'],
-  unknown: ['Checking…', 'badge-neutral', '']
+  online: ['Pronta', 'badge-ok', 'ok'],
+  offline: ['Desconectada', 'badge-bad', 'bad'],
+  error: ['Com alerta', 'badge-warn', 'warn'],
+  paper_out: ['Sem papel', 'badge-warn', 'warn'],
+  cover_open: ['Tampa aberta', 'badge-warn', 'warn'],
+  busy: ['Imprimindo', 'badge-info', 'info'],
+  unknown: ['Verificando…', 'badge-neutral', '']
 };
 
 function printerStatus(p) {
@@ -1673,7 +1674,7 @@ function printerCard(p) {
     <dl class="grid grid-cols-2 gap-4 border-t border-line px-5 py-4 text-[13px] sm:grid-cols-4">
       ${fact('Printer ID', `<span class="font-mono font-normal">${esc(p.id)}</span>`)}
       ${fact('Paper', caps.maxWidth ? `${esc(caps.maxWidth)} chars` : '-')}
-      ${fact('Printed', esc(ps.totalJobsPrinted ?? 0))}
+      ${fact('Impressos', esc(ps.totalJobsPrinted ?? 0))}
       ${fact('Last seen', esc(formatAgo(ps.lastSeen)))}
     </dl>
     ${failures > 0 ? `<div class="border-t border-line px-5 py-2.5 text-xs text-bad">${failures} failed attempt${failures === 1 ? '' : 's'} in a row</div>` : ''}
@@ -1720,7 +1721,7 @@ function renderPrinters(printers) {
   const totalJobs = printers.reduce((sum, p) => sum + ((p.state && p.state.totalJobsPrinted) || 0), 0);
   setHTML('printerSummary', `
     <span class="badge ${online === printers.length ? 'badge-ok' : 'badge-warn'}">${online} of ${printers.length} ready</span>
-    <span class="badge badge-neutral">${totalJobs} printed</span>`);
+    <span class="badge badge-neutral">${totalJobs} impressos</span>`);
 
   setHTML('printerCards', printers.map(printerCard).join(''));
   if (openId) {

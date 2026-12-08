@@ -56,7 +56,7 @@ sealed class SetupWindow : Form
     public SetupWindow(Session session)
     {
         this.session = session;
-        Text = session.Uninstall ? "Uninstall Thermal Bridge" : "Thermal Bridge Setup";
+        Text = session.Uninstall ? "Desinstalar Thermal Bridge" : "Instalador Thermal Bridge";
         FormBorderStyle = FormBorderStyle.None;
         StartPosition = FormStartPosition.Manual;
         AutoScaleMode = AutoScaleMode.None;
@@ -276,8 +276,8 @@ sealed class SetupWindow : Form
             case Page.Welcome:
                 {
                     Kind k = InstallKind;
-                    primary.Text = k == Kind.Fresh ? "Install" : k == Kind.Upgrade ? "Update" : k == Kind.Reinstall ? "Reinstall" : "Install anyway";
-                    secondary.Text = "Cancel";
+                    primary.Text = k == Kind.Fresh ? "Instalar" : k == Kind.Upgrade ? "Atualizar" : k == Kind.Reinstall ? "Reinstalar" : "Instalar";
+                    secondary.Text = "Cancelar";
                     showSecondary = true;
                     CancelButton = secondary;
                     break;
@@ -288,35 +288,35 @@ sealed class SetupWindow : Form
             case Page.Done:
                 if (session.Update)
                 {
-                    primary.Text = "Close";
+                    primary.Text = "Fechar";
                 }
                 else
                 {
-                    primary.Text = "Finish";
-                    check.Text = InstallKind == Kind.Fresh ? "Open Thermal Bridge now" : "Start Thermal Bridge now";
+                    primary.Text = "Concluir";
+                    check.Text = InstallKind == Kind.Fresh ? "Abrir Thermal Bridge agora" : "Iniciar Thermal Bridge agora";
                     check.Checked = true;
                     check.Visible = true;
                 }
                 CancelButton = primary;
                 break;
             case Page.Error:
-                primary.Text = "Try again";
-                secondary.Text = "Close";
+                primary.Text = "Tentar de novo";
+                secondary.Text = "Fechar";
                 showSecondary = true;
                 CancelButton = secondary;
                 break;
             case Page.Confirm:
-                primary.Text = "Uninstall";
+                primary.Text = "Desinstalar";
                 primary.Kind = ButtonKind.Danger;
-                secondary.Text = "Cancel";
+                secondary.Text = "Cancelar";
                 showSecondary = true;
-                check.Text = "Also delete printer settings and print history";
+                check.Text = "Apagar também ajustes e histórico de impressão";
                 check.Checked = false;
                 check.Visible = true;
                 CancelButton = secondary;
                 break;
             case Page.Removed:
-                primary.Text = "Close";
+                primary.Text = "Fechar";
                 CancelButton = primary;
                 break;
         }
@@ -385,7 +385,7 @@ sealed class SetupWindow : Form
         shown = 0;
         phaseFrom = 0;
         phaseTo = 0.1f;
-        step = "Getting ready…";
+        step = "Preparando…";
         startedAt = phaseAt = Environment.TickCount;
         ShowPage(Page.Progress);
         animation.Start();
@@ -412,7 +412,7 @@ sealed class SetupWindow : Form
         catch (Exception e)
         {
             Log.Write("Failed: " + e);
-            failure = "Something unexpected went wrong: " + e.Message;
+            failure = "Algo inesperado deu errado: " + e.Message;
         }
 
         if (failure == null && session.Uninstall && session.Removed != null) session.Removed();
@@ -543,7 +543,7 @@ sealed class SetupWindow : Form
             Brand.DrawTracked(g, "Thermal Bridge", fBrandName, Brand.Chalk, cx, S(184), 0);
             using (Pen hair = new Pen(Brand.WithAlpha(Brand.Emerald, 90), Math.Max(1f, S(1))))
                 g.DrawLine(hair, cx - S(44), S(225), cx + S(44), S(225));
-            Brand.DrawTracked(g, "RECEIPT PRINTING", fBrandTag, Brand.Muted, cx, S(238), S(2.4f));
+            Brand.DrawTracked(g, "IMPRESSÃO DE RECIBOS", fBrandTag, Brand.Muted, cx, S(238), S(2.4f));
             Brand.DrawWordmark(g, cx, h - S(34), S(9.5f), Brand.WithAlpha(Brand.Chalk, 150));
         }
         return bmp;
@@ -564,78 +564,78 @@ sealed class SetupWindow : Form
                     Kind k = InstallKind;
                     if (k == Kind.Fresh)
                     {
-                        Title(g, "Install Thermal Bridge");
-                        Sub(g, "Version " + v + "  ·  by XenithPulse");
-                        Body(g, "Prints receipts from your web POS straight to your receipt printer. No print dialog, no extra clicks.", 44);
-                        Facts(g, "Installs for " + user + " only, no administrator rights",
-                            "Runs quietly in the system tray",
-                            "Starts with Windows, so printing survives a restart");
+                        Title(g, "Instalar Thermal Bridge");
+                        Sub(g, "Versão " + v + "  ·  por XenithPulse");
+                        Body(g, "Imprime recibos do PDV web direto na impressora. Sem janela de impressão, sem cliques extras.", 44);
+                        Facts(g, "Instala só para " + user + ", sem senha de admin",
+                            "Roda silenciosamente na bandeja do sistema",
+                            "Inicia com o Windows para manter a impressão");
                     }
                     else
                     {
                         if (k == Kind.Upgrade)
                         {
-                            Title(g, "Update Thermal Bridge");
-                            Sub(g, installed == "unknown" ? "Update to version " + v : "Version " + installed + "  →  " + v);
-                            Body(g, "A newer Thermal Bridge is ready to install. Printing pauses for a few seconds while it updates.", 44);
+                            Title(g, "Atualizar Thermal Bridge");
+                            Sub(g, installed == "unknown" ? "Atualizar para versão " + v : "Versão " + installed + "  →  " + v);
+                            Body(g, "Uma nova versão está pronta para instalar. A impressão pausa por alguns segundos.", 44);
                         }
                         else if (k == Kind.Reinstall)
                         {
-                            Title(g, "Reinstall Thermal Bridge");
-                            Sub(g, "Version " + v + " is already installed");
-                            Body(g, "Reinstalling repairs the program files. Printing pauses for a few seconds.", 44);
+                            Title(g, "Reinstalar Thermal Bridge");
+                            Sub(g, "A versão " + v + " já está instalada");
+                            Body(g, "Reinstalar repara os arquivos do programa. A impressão pausa por alguns segundos.", 44);
                         }
                         else
                         {
-                            Title(g, "Install an earlier version");
-                            Sub(g, "Version " + installed + " is installed  ·  this is " + v);
-                            Body(g, "This replaces the installed Thermal Bridge with an earlier version.", 44);
+                            Title(g, "Instalar versão anterior");
+                            Sub(g, "Versão " + installed + " instalada  ·  esta é " + v);
+                            Body(g, "Substitui o Thermal Bridge instalado por uma versão anterior.", 44);
                         }
-                        Facts(g, "Your printers and settings are kept",
-                            "Websites you allowed can still print",
-                            "Installs for " + user + " only, no administrator rights");
+                        Facts(g, "Suas impressoras e ajustes são mantidos",
+                            "Sites permitidos continuam imprimindo",
+                            "Instala só para " + user + ", sem senha de admin");
                     }
                     break;
                 }
             case Page.Progress:
                 DrawIcon(g);
-                Title(g, session.Uninstall ? "Removing Thermal Bridge" :
-                    InstallKind == Kind.Fresh ? "Installing Thermal Bridge" : "Updating Thermal Bridge");
-                Sub(g, session.Uninstall ? "Version " + (installed ?? v) : "Version " + v);
+                Title(g, session.Uninstall ? "Removendo Thermal Bridge" :
+                    InstallKind == Kind.Fresh ? "Instalando Thermal Bridge" : "Atualizando Thermal Bridge");
+                Sub(g, session.Uninstall ? "Versão " + (installed ?? v) : "Versão " + v);
                 DrawProgress(g);
                 break;
             case Page.Done:
                 Badge(g, false);
-                Title(g, InstallKind == Kind.Fresh && !session.Update ? "Thermal Bridge is ready" : "Thermal Bridge is up to date");
-                Sub(g, session.Update ? "Version " + v + " is running" : "Version " + v);
+                Title(g, InstallKind == Kind.Fresh && !session.Update ? "Thermal Bridge pronto" : "Thermal Bridge atualizado");
+                Sub(g, session.Update ? "Versão " + v + " rodando" : "Versão " + v);
                 if (session.Update)
-                    Body(g, "Your printers and settings were kept. This window closes by itself.", 44);
+                    Body(g, "Impressoras e ajustes mantidos. Esta janela fecha sozinha.", 44);
                 else if (InstallKind == Kind.Fresh)
-                    Body(g, "It runs in the system tray, next to the clock, and starts with Windows. Web apps on this PC can now print through it.", 64);
+                    Body(g, "Roda na bandeja do sistema, perto do relógio, e inicia com o Windows. Apps web já podem imprimir.", 64);
                 else
-                    Body(g, "Your printers and settings were kept. Thermal Bridge runs in the system tray, next to the clock.", 64);
+                    Body(g, "Impressoras e ajustes mantidos. O Thermal Bridge roda na bandeja, perto do relógio.", 64);
                 break;
             case Page.Error:
                 Badge(g, true);
-                Title(g, session.Uninstall ? "Thermal Bridge was not removed" : "Setup could not finish");
-                Sub(g, "Nothing you set up was lost");
+                Title(g, session.Uninstall ? "Não foi possível remover" : "Falha na instalação");
+                Sub(g, "Nada do que você configurou foi perdido");
                 Body(g, error ?? "", 62);
-                TextRenderer.DrawText(g, "Details: " + Log.FilePath, fSmall, R(X0, 248, CW, 18), Brand.Muted, Brand.Surface,
+                TextRenderer.DrawText(g, "Detalhes: " + Log.FilePath, fSmall, R(X0, 248, CW, 18), Brand.Muted, Brand.Surface,
                     TextFormatFlags.SingleLine | TextFormatFlags.PathEllipsis | TextFormatFlags.NoPadding);
                 break;
             case Page.Confirm:
                 DrawIcon(g);
-                Title(g, "Uninstall Thermal Bridge");
-                Sub(g, installed != null ? "Version " + installed + "  ·  by XenithPulse" : "Not fully installed  ·  leftovers will be cleaned up");
-                Body(g, "Removes Thermal Bridge from this computer. Web apps on this PC will no longer be able to print through it.", 44);
+                Title(g, "Desinstalar Thermal Bridge");
+                Sub(g, installed != null ? "Versão " + installed + "  ·  por XenithPulse" : "Instalação incompleta  ·  restos serão limpos");
+                Body(g, "Remove o Thermal Bridge deste computador. Apps web não poderão mais imprimir por ele.", 44);
                 break;
             case Page.Removed:
                 Badge(g, false);
-                Title(g, "Thermal Bridge was removed");
-                Sub(g, "Uninstalled for " + user);
+                Title(g, "Thermal Bridge removido");
+                Sub(g, "Desinstalado para " + user);
                 Body(g, session.DeleteData
-                    ? "Your printer settings and print history were deleted too."
-                    : "Your printer settings and print history were kept, so installing again picks up where you left off.", 64);
+                    ? "Ajustes de impressora e histórico também foram apagados."
+                    : "Ajustes e histórico foram mantidos; reinstalar retoma de onde parou.", 64);
                 break;
         }
 

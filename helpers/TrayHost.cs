@@ -42,20 +42,20 @@ static class TrayHost
         header = new ToolStripMenuItem("Thermal Bridge") { Enabled = false };
         menu.Items.Add(header);
         menu.Items.Add(new ToolStripSeparator());
-        var open = Item("Open dashboard", "open");
+        var open = Item("Abrir painel", "open");
         open.Font = new Font(open.Font, FontStyle.Bold);
         menu.Items.Add(open);
-        menu.Items.Add(Item("Print test page", "test"));
-        printers = new ToolStripMenuItem("Printers");
-        printers.DropDownItems.Add(new ToolStripMenuItem("No printers yet") { Enabled = false });
+        menu.Items.Add(Item("Imprimir teste", "test"));
+        printers = new ToolStripMenuItem("Impressoras");
+        printers.DropDownItems.Add(new ToolStripMenuItem("Sem impressoras") { Enabled = false });
         menu.Items.Add(printers);
         menu.Items.Add(new ToolStripSeparator());
-        startup = Item("Start with Windows", "startup");
+        startup = Item("Iniciar c/ Windows", "startup");
         menu.Items.Add(startup);
-        menu.Items.Add(Item("Open logs folder", "logs"));
-        menu.Items.Add(Item("Check for updates", "updates"));
+        menu.Items.Add(Item("Abrir pasta logs", "logs"));
+        menu.Items.Add(Item("Buscar atualiz.", "updates"));
         menu.Items.Add(new ToolStripSeparator());
-        menu.Items.Add(Item("Quit", "quit"));
+        menu.Items.Add(Item("Sair", "quit"));
 
         icon = new NotifyIcon();
         icon.Icon = LoadIcon(args.Length > 0 ? args[0] : null);
@@ -134,7 +134,7 @@ static class TrayHost
                     printers.DropDownItems.Add(item);
                 }
                 if (printers.DropDownItems.Count == 0)
-                    printers.DropDownItems.Add(new ToolStripMenuItem("No printers yet") { Enabled = false });
+                    printers.DropDownItems.Add(new ToolStripMenuItem("Sem impressoras") { Enabled = false });
                 break;
             case "notify":
                 if (f.Length > 2) icon.ShowBalloonTip(5000, f[1], f[2], ToolTipIcon.Info);
