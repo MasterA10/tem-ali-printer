@@ -7,7 +7,8 @@
   "security": {
     "allowedOrigins": [
       "http://localhost:3000",
-      "http://127.0.0.1:3000"
+      "http://127.0.0.1:3000",
+      "https://cozinha.dominai.cloud"
     ],
     "allowedHosts": [
       "localhost",
@@ -15,7 +16,7 @@
     ],
     "rateLimitPerMinute": 120,
     "enableApiKey": true,
-    "allowKitchenKeylessPrinting": false,
+    "allowKitchenKeylessPrinting": true,
     "maxPayloadSize": 1048576
   },
   "queue": {

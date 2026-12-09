@@ -138,9 +138,9 @@ So a **remotely-hosted page cannot bootstrap the key this way.** For a public si
 
 ### Keyless Tem Ali kitchen integration
 
-The dashboard can approve `https://cozinha.dominai.cloud` to submit print jobs without the shared API key. In **Settings → Security**, enable **Allow kitchen orders without a key** and save. The dashboard adds this exact origin to the CORS allow-list. The exception applies only to `POST /api/print` and `POST /api/print/:printerId`; printer management, job queries, configuration, and every other route still require `X-API-Key`.
+`https://cozinha.dominai.cloud` is approved by default to submit print jobs without the shared API key. Existing installations are migrated automatically. In **Settings → Security**, uncheck **Allow kitchen orders without a key** to turn the exception off. The exact origin is added to the CORS allow-list automatically unless it was explicitly blocked. The exception applies only to `POST /api/print`, `POST /api/print/:printerId`, and `GET /api/printers/kitchen/status`; printer management, job queries, configuration, other printer statuses, and every other route still require `X-API-Key`.
 
-This setting is off by default on each installation. It trusts the browser's exact `Origin` header for this narrow print-only permission; Origin is not cryptographic authentication, so do not expose the service to untrusted networks. Requests with no Origin header, a different origin, or another method/path still require the API key.
+This setting trusts the browser's exact `Origin` header for this narrow kitchen permission; Origin is not cryptographic authentication, so do not expose the service to untrusted networks. Requests with no Origin header, a different origin, or another method/path still require the API key.
 
 ---
 

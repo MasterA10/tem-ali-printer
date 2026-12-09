@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.0.5 — Cozinha autorizada por padrão
+
+- Ativa por padrão a impressão sem chave para `https://cozinha.dominai.cloud` em instalações novas e existentes.
+- Inclui a origem na lista CORS durante a migração, exceto se ela estiver explicitamente bloqueada.
+- Também libera a consulta de status da impressora `kitchen`; as outras rotas continuam protegidas.
+
 ## v3.0.4 — Impressão da cozinha sem chave
 
 - Permite aprovar `https://cozinha.dominai.cloud` para enviar pedidos de impressão sem a chave geral da API.

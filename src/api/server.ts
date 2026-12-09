@@ -41,6 +41,7 @@ import { AppMode } from '../app/paths';
 import { PRODUCT_NAME, SERVICE_ID, VERSION } from '../app/identity';
 import { cashDrawerPulse } from '../escpos/builder';
 import { decideHealth } from './health-verdict';
+import { isKeylessKitchenIntegrationRequest } from './kitchen-keyless';
 import {
   PrintRequest,
   PrintResponse,
@@ -374,11 +375,10 @@ export class ApiServer {
       req.get('X-API-Key') ||
       (req.path === '/api/events' && typeof req.query.key === 'string' ? req.query.key : undefined);
 
-    // The kitchen integration receives a narrowly scoped exception only for
-    // print submissions from its exact HTTPS origin. CORS/origin enforcement
-    // runs before this middleware, and every non-print endpoint still requires
-    // the normal API key.
-    if (!apiKey && this.isKeylessKitchenPrintRequest(req)) {
+    // The kitchen integration receives a narrowly scoped exception for print
+    // submissions and its own read-only printer status from its exact HTTPS
+    // origin. CORS/origin enforcement runs before this middleware.
+    if (!apiKey && this.isKeylessKitchenIntegrationRequest(req)) {
       return next();
     }
 
@@ -394,10 +394,13 @@ export class ApiServer {
     next();
   }
 
-  private isKeylessKitchenPrintRequest(req: Request): boolean {
-    if (this.config.security.allowKitchenKeylessPrinting !== true) return false;
-    if (req.method !== 'POST' || req.get('origin') !== 'https://cozinha.dominai.cloud') return false;
-    return req.path === '/api/print' || /^\/api\/print\/[^/]+$/.test(req.path);
+  private isKeylessKitchenIntegrationRequest(req: Request): boolean {
+    return isKeylessKitchenIntegrationRequest({
+      enabled: this.config.security.allowKitchenKeylessPrinting === true,
+      method: req.method,
+      origin: req.get('origin'),
+      path: req.path,
+    });
   }
 
   /**
