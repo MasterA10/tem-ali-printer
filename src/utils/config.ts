@@ -183,6 +183,10 @@ const SecurityConfigSchema = z.object({
   rateLimitPerMinute: z.number().min(1).max(1000).default(60),
   enableApiKey: z.boolean().default(true),
   apiKey: z.string().optional(),
+  // When explicitly approved, the Tem Ali kitchen site may submit print jobs
+  // from its exact HTTPS origin without the shared API key. All other routes
+  // and origins continue to require the key.
+  allowKitchenKeylessPrinting: z.boolean().default(false),
   maxPayloadSize: z.number().min(1024).max(10 * 1024 * 1024).default(1024 * 1024), // 1MB default, 10MB max
   allowPrivateNetwork: z.boolean().default(true)
 });

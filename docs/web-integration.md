@@ -136,6 +136,12 @@ This endpoint is **loopback-only** ([server.ts:563-570](../src/api/server.ts#L56
 
 So a **remotely-hosted page cannot bootstrap the key this way.** For a public site, have the operator copy the key from the dashboard (Settings → Security → API key) once and store it in your app's own settings.
 
+### Keyless Tem Ali kitchen integration
+
+The dashboard can approve `https://cozinha.dominai.cloud` to submit print jobs without the shared API key. In **Settings → Security**, enable **Allow kitchen orders without a key** and save. The dashboard adds this exact origin to the CORS allow-list. The exception applies only to `POST /api/print` and `POST /api/print/:printerId`; printer management, job queries, configuration, and every other route still require `X-API-Key`.
+
+This setting is off by default on each installation. It trusts the browser's exact `Origin` header for this narrow print-only permission; Origin is not cryptographic authentication, so do not expose the service to untrusted networks. Requests with no Origin header, a different origin, or another method/path still require the API key.
+
 ---
 
 ## Step 3: Get your origin allowed

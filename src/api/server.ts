@@ -374,6 +374,14 @@ export class ApiServer {
       req.get('X-API-Key') ||
       (req.path === '/api/events' && typeof req.query.key === 'string' ? req.query.key : undefined);
 
+    // The kitchen integration receives a narrowly scoped exception only for
+    // print submissions from its exact HTTPS origin. CORS/origin enforcement
+    // runs before this middleware, and every non-print endpoint still requires
+    // the normal API key.
+    if (!apiKey && this.isKeylessKitchenPrintRequest(req)) {
+      return next();
+    }
+
     if (!apiKey || apiKey !== this.config.security.apiKey) {
       this.logger.warn('Invalid or missing API key');
       res.status(401).json({
@@ -384,6 +392,12 @@ export class ApiServer {
     }
 
     next();
+  }
+
+  private isKeylessKitchenPrintRequest(req: Request): boolean {
+    if (this.config.security.allowKitchenKeylessPrinting !== true) return false;
+    if (req.method !== 'POST' || req.get('origin') !== 'https://cozinha.dominai.cloud') return false;
+    return req.path === '/api/print' || /^\/api\/print\/[^/]+$/.test(req.path);
   }
 
   /**

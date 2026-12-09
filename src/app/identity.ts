@@ -8,7 +8,7 @@
  * both fail if this drifts from package.json.
  */
 
-export const VERSION = '3.0.3';
+export const VERSION = '3.0.4';
 
 export const PRODUCT_NAME = 'Thermal Bridge';
 export const PRODUCT_FULL_NAME = 'Thermal Bridge by Tem Ali';

@@ -1,5 +1,10 @@
 # Changelog
 
+## v3.0.4 — Impressão da cozinha sem chave
+
+- Permite aprovar `https://cozinha.dominai.cloud` para enviar pedidos de impressão sem a chave geral da API.
+- A exceção é desativada por padrão e limitada às rotas `POST /api/print`; as demais rotas continuam protegidas.
+
 ## v3.0.3 — Atualização do dashboard
 
 - Regenera `public/dashboard.html` para corresponder à versão fonte usada no build do Windows.
