@@ -30,7 +30,7 @@
         <div class="text-[11px] text-fg-3">Tem Ali</div>
       </div>
     </div>
-    <nav class="flex-1 space-y-0.5 overflow-y-auto px-3 py-3" id="sideNav" aria-label="Main"></nav>
+    <nav class="flex-1 space-y-0.5 overflow-y-auto px-3 py-3" id="sideNav" aria-label="Navegação principal"></nav>
     <div class="space-y-3 border-t border-line px-5 py-4">
       <div class="flex items-center justify-between text-xs">
         <span class="flex items-center gap-2 text-fg-2" id="liveLabel" title="Conectando…">
@@ -58,7 +58,7 @@
         <div class="font-display text-[15px] font-semibold tracking-tight">Thermal Bridge</div>
         <button class="btn btn-ghost btn-sm btn-icon ml-auto" data-action="cycleTheme" aria-label="Mudar tema" data-theme-icon></button>
       </div>
-      <nav class="flex gap-1 overflow-x-auto px-3 pb-2" id="topNav" aria-label="Main"></nav>
+      <nav class="flex gap-1 overflow-x-auto px-3 pb-2" id="topNav" aria-label="Navegação principal"></nav>
     </header>
 
     <main class="flex-1 overflow-y-auto" id="main">
@@ -111,7 +111,7 @@
                   <h2 class="card-title">Impressoras</h2>
                   <p class="card-sub">Função de cada impressora e status atual</p>
                 </div>
-                <button class="btn btn-ghost btn-sm" data-nav="printers">Gerir<span data-icon="chevron"></span></button>
+                <button class="btn btn-ghost btn-sm" data-nav="printers">Gerenciar<span data-icon="chevron"></span></button>
               </div>
               <ul class="divide-y divide-line" id="overviewPrinters"></ul>
             </section>
@@ -122,7 +122,7 @@
                   <h2 class="card-title">Fila</h2>
                   <p class="card-sub" id="overviewQueueState">Na fila, imprimindo e feitos</p>
                 </div>
-                <button class="btn btn-ghost btn-sm" data-nav="jobs">Filas<span data-icon="chevron"></span></button>
+                <button class="btn btn-ghost btn-sm" data-nav="jobs">Fila<span data-icon="chevron"></span></button>
               </div>
               <div class="p-5" id="overviewQueue"></div>
             </section>
@@ -180,7 +180,7 @@
                 <button class="seg-item" role="tab" aria-selected="true" data-filter="">Todos</button>
                 <button class="seg-item" role="tab" aria-selected="false" data-filter="failed,dead_letter" id="jobFilterProblem">Com atenção</button>
                 <button class="seg-item" role="tab" aria-selected="false" data-filter="pending,queued,retry_scheduled">Na fila</button>
-                <button class="seg-item" role="tab" aria-selected="false" data-filter="completed">Feitos</button>
+                <button class="seg-item" role="tab" aria-selected="false" data-filter="completed">Concluídos</button>
               </div>
               <button class="btn btn-ghost btn-sm" data-action="loadJobs"><span data-icon="refresh"></span>Atualizar</button>
             </div>
@@ -308,7 +308,7 @@
               <div class="card-head">
                 <div>
                   <h2 class="card-title">Servidor</h2>
-                  <p class="card-sub">Onde apps web acessam o Thermal Bridge neste PC</p>
+                  <p class="card-sub">Endereço usado pelos aplicativos web para acessar este computador</p>
                 </div>
                 <button class="btn btn-primary btn-sm" data-action="saveServerConfig">Salvar</button>
               </div>
@@ -341,7 +341,7 @@
                 <div>
                   <label class="label" for="cfgApiKey">Chave API</label>
                   <input class="input font-mono" type="text" id="cfgApiKey" placeholder="Deixe vazio para desligar" autocomplete="off" spellcheck="false">
-                  <p class="hint">Apps web enviam no header X-API-Key. O painel já usa sozinho.</p>
+                  <p class="hint">Aplicativos web devem enviar a chave no cabeçalho <code>X-API-Key</code>. O painel usa a chave automaticamente.</p>
                 </div>
                 <div>
                   <label class="label" for="cfgRateLimit">Req. por minuto</label>
@@ -364,7 +364,7 @@
                 <img class="size-16 shrink-0 rounded-xl object-contain" src="/brand.png" alt="Tem Ali">
                 <div class="min-w-0 flex-1">
                   <div class="font-display text-xl font-semibold tracking-tight">Thermal Bridge</div>
-                  <div class="text-fg-2">Impressão silenciosa de recibos · Tem Ali</div>
+                  <div class="text-fg-2">Impressão automática de recibos · Tem Ali</div>
                   <div class="mt-2 flex flex-wrap gap-2" id="aboutChips"></div>
                 </div>
               </div>
@@ -390,7 +390,7 @@
         </div>
 
         <footer class="pt-4 pb-2 text-center text-xs text-fg-3">
-          Tem Ali · Apps web imprimem em <span class="font-mono" id="footerUrl">http://127.0.0.1:9100</span>
+          Tem Ali · Aplicativos web imprimem em <span class="font-mono" id="footerUrl">http://127.0.0.1:9100</span>
         </footer>
       </div>
     </main>
@@ -572,7 +572,7 @@
       </summary>
       <div class="grid grid-cols-2 gap-x-6 gap-y-2.5 border-t border-line p-4 sm:grid-cols-3">
         <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" class="check" id="capBarcode" checked>Cód. barras</label>
-        <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" class="check" id="capQR">QR code</label>
+        <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" class="check" id="capQR">Código QR</label>
         <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" class="check" id="capCut" checked>Guilhotina</label>
         <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" class="check" id="capCashDrawer" checked>Gaveta</label>
         <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" class="check" id="capBold" checked>Negrito</label>
@@ -771,11 +771,11 @@ function formatUptime(ms) {
 }
 
 function formatAgo(ts) {
-  if (!ts) return 'Never';
+  if (!ts) return 'Nunca';
   const diff = Date.now() - ts;
-  if (diff < 45000) return 'Just now';
-  if (diff < 3600000) return Math.max(1, Math.floor(diff / 60000)) + 'm ago';
-  if (diff < 86400000) return Math.floor(diff / 3600000) + 'h ago';
+  if (diff < 45000) return 'Agora mesmo';
+  if (diff < 3600000) return Math.max(1, Math.floor(diff / 60000)) + ' min atrás';
+  if (diff < 86400000) return Math.floor(diff / 3600000) + ' h atrás';
   return new Date(ts).toLocaleDateString();
 }
 
@@ -885,11 +885,11 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () 
 // ── Navigation ────────────────────────────────────────────────────────────────
 
 const PAGES = {
-  overview: { title: 'Visão geral', subtitle: 'Se a impressão está funcionando agora, em um relance.', icon: 'overview' },
-  printers: { title: 'Impressoras', subtitle: 'Cada impressora, sua função e como corrigir se falhar.', icon: 'printer' },
-  jobs: { title: 'Filas', subtitle: 'Tudo que foi enviado e o que não pôde ser impresso.', icon: 'jobs' },
-  websites: { title: 'Sites', subtitle: 'Quais sites podem imprimir através deste computador.', icon: 'globe' },
-  backup: { title: 'Backup', subtitle: 'Backups do banco de dados do PDV neste computador.', icon: 'database' },
+  overview: { title: 'Visão geral', subtitle: 'Confira rapidamente se a impressão está funcionando.', icon: 'overview' },
+  printers: { title: 'Impressoras', subtitle: 'Impressoras, suas funções e como resolver problemas.', icon: 'printer' },
+  jobs: { title: 'Filas', subtitle: 'Envios para impressão e o que não pôde ser impresso.', icon: 'jobs' },
+  websites: { title: 'Sites', subtitle: 'Sites autorizados a imprimir neste computador.', icon: 'globe' },
+  backup: { title: 'Backup', subtitle: 'Cópias de segurança do banco de dados do PDV neste computador.', icon: 'database' },
   settings: { title: 'Ajustes', subtitle: 'Inicialização, atualizações, conexão e segurança.', icon: 'settings' }
 };
 
@@ -1015,7 +1015,7 @@ function renderHealthReasons(d) {
   box.className = `callout callout-${tone}`;
   box.innerHTML = `<span class="${iconCls}">${icon(iconName)}</span>
     <div class="min-w-0">
-      <div class="font-medium">${d.status === 'healthy' ? 'Worth knowing' : 'Why printing is ' + (d.status === 'degraded' ? 'not fully working' : 'not working')}</div>
+      <div class="font-medium">${d.status === 'healthy' ? 'Vale saber' : 'Motivo do problema: ' + (d.status === 'degraded' ? 'funcionamento parcial' : 'serviço indisponível')}</div>
       <ul class="mt-1 list-disc space-y-0.5 pl-4 text-fg-2">${reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
     </div>`;
   box.hidden = false;
@@ -1059,7 +1059,7 @@ function renderStatusBanner(d) {
       : `${p.online} de ${p.total} impressora${p.total === 1 ? '' : 's'} online`;
     const url = `http://127.0.0.1:${port}`;
     meta = `<span class="inline-flex items-center gap-1.5">${icon('printer', 'size-3.5 text-fg-3')}${esc(printers)}</span>
-      <span class="inline-flex flex-wrap items-center gap-x-1.5">${icon('globe', 'size-3.5 text-fg-3')}Apps web em
+      <span class="inline-flex flex-wrap items-center gap-x-1.5">${icon('globe', 'size-3.5 text-fg-3')}Aplicativos web em
         <button class="inline-flex items-center gap-1 rounded-md px-1 font-mono text-fg hover:bg-hover" data-action="copyUrl" data-url="${esc(url)}" title="Copiar">${esc(url)}${icon('copy', 'size-3 text-fg-3')}</button></span>`;
     $('footerUrl').textContent = url;
   }
@@ -1094,7 +1094,7 @@ function renderOverviewStats() {
 async function printTestPage() {
   const printers = window.__configuredPrinters || [];
   if (printers.length === 0) {
-    toast('Set up a printer first', 'warn');
+    toast('Configure uma impressora primeiro', 'warn');
     openDiscover();
     return;
   }
@@ -1102,22 +1102,22 @@ async function printTestPage() {
     const d = await api('POST', '/api/print', {
       idempotencyKey: 'dashboard_test_' + Date.now(),
       templateType: 'test',
-      payload: { message: 'Test page from the Thermal Bridge dashboard' }
+      payload: { message: 'Página de teste do painel Thermal Bridge' }
     });
     if (d.error) toast(d.message || d.error, 'error');
-    else toast('Test page sent to the default printer');
+    else toast('Página de teste enviada para a impressora padrão');
     setTimeout(loadJobs, 1500);
   } catch {
-    toast('Could not send the test page', 'error');
+    toast('Não foi possível enviar a página de teste', 'error');
   }
 }
 
 async function copyUrl(btn) {
   try {
     await navigator.clipboard.writeText(btn.dataset.url);
-    toast('Copied ' + btn.dataset.url, 'info');
+    toast('Endereço copiado: ' + btn.dataset.url, 'info');
   } catch {
-    toast('Copy is blocked here. The address is ' + btn.dataset.url, 'info');
+    toast('Não foi possível copiar. O endereço é ' + btn.dataset.url, 'info');
   }
 }
 
@@ -1146,14 +1146,14 @@ async function loadAppInfo() {
   if (!state.showBackup && state.page === 'backup') showPage('overview');
   renderNav();
 
-  const modeLabel = { user: 'App for this Windows user', service: 'Windows service', legacy: 'Started from source' }[__app.mode] || __app.mode;
+  const modeLabel = { user: 'Aplicativo deste usuário do Windows', service: 'Serviço do Windows', legacy: 'Iniciado pelo código-fonte' }[__app.mode] || __app.mode;
   const row = (k, v) => `<dt class="border-b border-line px-6 py-3 text-fg-3 sm:border-b">${k}</dt><dd class="min-w-0 border-b border-line px-6 py-3 [overflow-wrap:anywhere] sm:pl-0">${v}</dd>`;
   $('appAbout').innerHTML =
-    row('Version', esc(__app.version))
-    + row('Running as', esc(modeLabel) + (__app.portable ? ' · portable copy' : ''))
-    + row('Settings and logs', `<span class="font-mono text-[12px]">${esc(__app.dataDir)}</span>`)
-    + row('Address', `<span class="font-mono text-[12px]">${esc(API)}</span>`);
-  $('aboutChips').innerHTML = `<span class="chip">v${esc(__app.version)}</span><span class="chip">${esc(modeLabel)}</span>${__app.portable ? '<span class="chip">Portable</span>' : ''}`;
+    row('Versão', esc(__app.version))
+    + row('Executando como', esc(modeLabel) + (__app.portable ? ' · cópia portátil' : ''))
+    + row('Configurações e registros', `<span class="font-mono text-[12px]">${esc(__app.dataDir)}</span>`)
+    + row('Endereço', `<span class="font-mono text-[12px]">${esc(API)}</span>`);
+  $('aboutChips').innerHTML = `<span class="chip">v${esc(__app.version)}</span><span class="chip">${esc(modeLabel)}</span>${__app.portable ? '<span class="chip">Portátil</span>' : ''}`;
   $('startupRow').hidden = !__app.startup.available;
   $('startupToggle').checked = !!__app.startup.enabled;
   renderNotices();
@@ -1162,11 +1162,11 @@ async function loadAppInfo() {
 async function setStartup(enabled) {
   const d = await api('PUT', '/api/app/startup', { enabled });
   if (d.error) {
-    toast(d.message || 'Could not change the startup setting', 'error');
+    toast(d.message || 'Não foi possível alterar a inicialização', 'error');
     $('startupToggle').checked = !enabled;
     return;
   }
-  toast(enabled ? 'Thermal Bridge will start with Windows' : 'Thermal Bridge will not start with Windows');
+  toast(enabled ? 'O Thermal Bridge iniciará com o Windows' : 'O Thermal Bridge não iniciará com o Windows');
 }
 
 let __origins = { allowed: [], blocked: [], pending: [] };
@@ -1185,12 +1185,12 @@ async function loadOrigins() {
 async function decideOrigin(origin, decision) {
   const d = await api('POST', '/api/origins/decision', { origin, decision });
   if (d.error) {
-    toast(d.message || 'Could not save that', 'error');
+    toast(d.message || 'Não foi possível salvar', 'error');
     return false;
   }
   __origins = { ...__origins, allowed: d.allowed, blocked: d.blocked, pending: d.pending };
   setCount('websites', (__origins.pending || []).length);
-  toast(decision === 'allow' ? `${origin} can now print` : decision === 'block' ? `${origin} is blocked` : `${origin} removed`);
+  toast(decision === 'allow' ? `${origin} agora pode imprimir` : decision === 'block' ? `${origin} está bloqueado` : `${origin} removido`);
   renderNotices();
   renderOriginLists();
   return true;
@@ -1210,9 +1210,9 @@ function renderOriginLists() {
   const pending = __origins.pending || [];
   $('pendingCard').hidden = pending.length === 0;
   $('pendingList').innerHTML = pending.map((p) => originRow(p.origin,
-    `Tried ${p.attempts} time${p.attempts === 1 ? '' : 's'} · last ${esc(formatAgo(Date.parse(p.lastSeen)))}`,
-    `<button class="btn btn-secondary btn-sm" data-origin="${esc(p.origin)}" data-decision="block">${icon('ban')}Block</button>
-     <button class="btn btn-primary btn-sm" data-origin="${esc(p.origin)}" data-decision="allow">${icon('check')}Allow</button>`)).join('');
+    `Tentativas: ${p.attempts} · última atividade há ${esc(formatAgo(Date.parse(p.lastSeen)))}`,
+    `<button class="btn btn-secondary btn-sm" data-origin="${esc(p.origin)}" data-decision="block">${icon('ban')}Bloquear</button>
+     <button class="btn btn-primary btn-sm" data-origin="${esc(p.origin)}" data-decision="allow">${icon('check')}Permitir</button>`)).join('');
 
   const allowed = __origins.allowed || [];
   const blocked = __origins.blocked || [];
@@ -1220,11 +1220,11 @@ function renderOriginLists() {
   $('blockedCount').textContent = blocked.length;
   $('allowedList').innerHTML = allowed.length
     ? allowed.map((o) => originRow(o, o.includes('*') ? 'Wildcard' : '',
-        `<button class="btn btn-ghost btn-sm" data-origin="${esc(o)}" data-decision="remove">Remove</button>`)).join('')
-    : `<li>${emptyState('globe', 'No websites added', 'Websites appear here once you allow them.')}</li>`;
+        `<button class="btn btn-ghost btn-sm" data-origin="${esc(o)}" data-decision="remove">Remover</button>`)).join('')
+    : `<li>${emptyState('globe', 'Nenhum site adicionado', 'Os sites aparecerão aqui quando você os permitir.')}</li>`;
   $('blockedList').innerHTML = blocked.length
-    ? blocked.map((o) => originRow(o, '', `<button class="btn btn-ghost btn-sm" data-origin="${esc(o)}" data-decision="remove">Unblock</button>`)).join('')
-    : `<li>${emptyState('ban', 'Nothing blocked', 'Blocked websites can never print, even if they ask again.')}</li>`;
+    ? blocked.map((o) => originRow(o, '', `<button class="btn btn-ghost btn-sm" data-origin="${esc(o)}" data-decision="remove">Desbloquear</button>`)).join('')
+    : `<li>${emptyState('ban', 'Nenhum site bloqueado', 'Sites bloqueados não podem imprimir, mesmo que tentem novamente.')}</li>`;
 }
 
 async function addOrigin(e) {
@@ -1237,7 +1237,7 @@ async function addOrigin(e) {
   try {
     origin = new URL(value).origin;
   } catch {
-    toast(`“${input.value.trim()}” is not a website address. Try https://pos.example.com`, 'error');
+    toast(`“${input.value.trim()}” não parece ser um endereço de site. Tente https://pos.example.com`, 'error');
     return;
   }
   if (await decideOrigin(origin, 'allow')) input.value = '';
@@ -1261,30 +1261,30 @@ function renderNotices() {
   // The Websites page lists these itself, with more detail.
   for (const p of state.page === 'websites' ? [] : __origins.pending || []) {
     html.push(notice('globe', 'warn',
-      `<div><span class="font-mono text-fg">${esc(p.origin)}</span> wants to print</div>
-       <div class="mt-0.5 text-fg-3">Allow it only if this is your POS or ordering website.</div>`,
-      `<button class="btn btn-secondary btn-sm" data-origin="${esc(p.origin)}" data-decision="block">Block</button>
-       <button class="btn btn-primary btn-sm" data-origin="${esc(p.origin)}" data-decision="allow">Allow</button>`));
+      `<div><span class="font-mono text-fg">${esc(p.origin)}</span> quer imprimir</div>
+       <div class="mt-0.5 text-fg-3">Permita somente se este for o site do seu PDV ou de pedidos.</div>`,
+      `<button class="btn btn-secondary btn-sm" data-origin="${esc(p.origin)}" data-decision="block">Bloquear</button>
+       <button class="btn btn-primary btn-sm" data-origin="${esc(p.origin)}" data-decision="allow">Permitir</button>`));
   }
 
   const legacy = __app && __app.legacy;
   if (legacy && !legacy.handled && (legacy.printerCount > 0 || legacy.serviceInstalled)) {
     const found = legacy.printerCount > 0
-      ? `<div class="font-medium text-fg">${legacy.printerCount} printer${legacy.printerCount === 1 ? '' : 's'} found from XP Thermal Service. Import them?</div>`
+      ? `<div class="font-medium text-fg">${legacy.printerCount} impressora(s) encontrada(s) no XP Thermal Service. Deseja importar?</div>`
       : '';
     const service = legacy.serviceInstalled
-      ? `<div class="${found ? 'mt-0.5 text-fg-3' : 'font-medium text-fg'}">An older XP Thermal Service is installed. It can keep running, or remove it from Windows Services.</div>`
+      ? `<div class="${found ? 'mt-0.5 text-fg-3' : 'font-medium text-fg'}">Uma versão anterior do XP Thermal Service está instalada. Ela pode continuar em execução ou ser removida dos Serviços do Windows.</div>`
       : '';
     html.push(notice('import', 'info', found + service,
-      `<button class="btn btn-ghost btn-sm" data-action="dismissLegacy">Not now</button>
-       ${legacy.printerCount > 0 ? '<button class="btn btn-primary btn-sm" data-action="importLegacy">Import printers</button>' : ''}`));
+      `<button class="btn btn-ghost btn-sm" data-action="dismissLegacy">Agora não</button>
+       ${legacy.printerCount > 0 ? '<button class="btn btn-primary btn-sm" data-action="importLegacy">Importar impressoras</button>' : ''}`));
   }
 
   if (__updates && __updates.available && __updates.latest) {
     html.push(notice('arrowUp', 'ok',
-      `<div class="font-medium text-fg">Thermal Bridge ${esc(__updates.latest.version)} is available</div>
-       <div class="mt-0.5 text-fg-3">You have ${esc(__updates.currentVersion)}.</div>`,
-      `<a class="btn btn-primary btn-sm" href="#updates">See update</a>`));
+      `<div class="font-medium text-fg">Thermal Bridge ${esc(__updates.latest.version)} está disponível</div>
+       <div class="mt-0.5 text-fg-3">Versão atual: ${esc(__updates.currentVersion)}.</div>`,
+      `<a class="btn btn-primary btn-sm" href="#updates">Ver atualização</a>`));
   }
 
   setHTML('notices', html.join(''));
@@ -1293,11 +1293,11 @@ function renderNotices() {
 async function importLegacy() {
   const d = await api('POST', '/api/app/legacy/import');
   if (d.error) {
-    toast(d.message || 'Import failed', 'error');
+    toast(d.message || 'Falha ao importar', 'error');
     return;
   }
   const skipped = (d.skipped || []).length;
-  toast(`Imported ${d.imported.length} printer(s)` + (skipped ? `, skipped ${skipped}` : ''));
+  toast(`${d.imported.length} impressora(s) importada(s)` + (skipped ? `, ignorada(s): ${skipped}` : ''));
   if (__app && __app.legacy) __app.legacy.handled = true;
   renderNotices();
   loadPrinters();
@@ -1312,11 +1312,11 @@ async function dismissLegacy() {
 async function checkForUpdates() {
   const btn = $('btnCheckUpdates');
   btn.disabled = true;
-  $('updateStatus').innerHTML = `<div class="flex items-center gap-2 text-fg-2">${icon('refresh', 'size-4 motion-safe:animate-spin')}Checking for updates…</div>`;
+  $('updateStatus').innerHTML = `<div class="flex items-center gap-2 text-fg-2">${icon('refresh', 'size-4 motion-safe:animate-spin')}Buscando atualizações…</div>`;
   try {
     __updates = await api('POST', '/api/app/updates/check');
   } catch {
-    __updates = { error: 'Thermal Bridge did not answer.' };
+    __updates = { error: 'O Thermal Bridge não respondeu.' };
   } finally {
     btn.disabled = false;
   }
@@ -1329,25 +1329,25 @@ function renderUpdateStatus() {
   const u = __updates;
   if (!u) return;
   if (u.error) {
-    box.innerHTML = `<div class="callout callout-warn"><span class="text-warn">${icon('alert')}</span><div>Could not check for updates: ${esc(u.error)}</div></div>`;
+    box.innerHTML = `<div class="callout callout-warn"><span class="text-warn">${icon('alert')}</span><div>Não foi possível buscar atualizações: ${esc(u.error)}</div></div>`;
     return;
   }
   if (!u.available) {
     box.innerHTML = `<div class="flex items-center gap-3"><span class="grid size-9 place-items-center rounded-full bg-ok/10 text-ok">${icon('check')}</span>
-      <div><div class="font-medium">You are up to date</div><div class="text-[13px] text-fg-3">Version ${esc(u.currentVersion)} is the latest.</div></div></div>`;
+      <div><div class="font-medium">O aplicativo está atualizado</div><div class="text-[13px] text-fg-3">A versão ${esc(u.currentVersion)} é a mais recente.</div></div></div>`;
     return;
   }
 
   const l = u.latest;
   const releasesUrl = (__app && __app.releasesUrl) || '#';
-  const action = `<a class="btn btn-primary btn-sm" href="${esc(l.url)}" target="_blank" rel="noopener">${icon('download')}Download installer (.exe)</a>
-    <a class="btn btn-secondary btn-sm" href="${esc(releasesUrl)}" target="_blank" rel="noopener">More release files${icon('external', 'size-3.5')}</a>`;
+  const action = `<a class="btn btn-primary btn-sm" href="${esc(l.url)}" target="_blank" rel="noopener">${icon('download')}Baixar instalador (.exe)</a>
+    <a class="btn btn-secondary btn-sm" href="${esc(releasesUrl)}" target="_blank" rel="noopener">Outros arquivos da versão${icon('external', 'size-3.5')}</a>`;
   box.innerHTML = `
     <div class="flex items-start gap-3">
       <span class="grid size-9 shrink-0 place-items-center rounded-full bg-accent/10 text-accent">${icon('arrowUp')}</span>
       <div class="min-w-0 flex-1">
-        <div class="font-medium">Version ${esc(l.version)} is available</div>
-        <div class="text-[13px] text-fg-3">You have ${esc(u.currentVersion)}.</div>
+        <div class="font-medium">A versão ${esc(l.version)} está disponível</div>
+        <div class="text-[13px] text-fg-3">Versão atual: ${esc(u.currentVersion)}.</div>
         ${l.notes ? `<pre class="mt-3 max-h-48 overflow-auto rounded-lg border border-line bg-raised/50 p-3 font-sans text-xs leading-relaxed whitespace-pre-wrap text-fg-2">${esc(l.notes)}</pre>` : ''}
         <div class="mt-4">${action}</div>
       </div>
@@ -1411,25 +1411,25 @@ async function loadQueueStats() {
 async function toggleQueue() {
   const paused = __queue && __queue.isPaused;
   await api('POST', paused ? '/api/queue/resume' : '/api/queue/pause');
-  toast(paused ? 'Printing resumed' : 'Printing paused. New jobs will wait.', paused ? 'success' : 'warn');
+  toast(paused ? 'Fila de impressão retomada' : 'Fila de impressão pausada. Novos envios aguardarão.', paused ? 'success' : 'warn');
   loadQueueStats();
 }
 
 async function clearFailedJobs() {
   const ok = await confirmDialog({
-    title: 'Clear all failed jobs?',
-    message: 'They are removed from the queue and history. This cannot be undone.',
-    confirmLabel: 'Clear failed jobs',
+    title: 'Limpar todos os envios com falha?',
+    message: 'Eles serão removidos da fila e do histórico. Esta ação não pode ser desfeita.',
+    confirmLabel: 'Limpar envios com falha',
     danger: true
   });
   if (!ok) return;
   try {
     const d = await api('POST', '/api/jobs/clear-failed');
-    toast(`Cleared ${d.count} failed job${d.count === 1 ? '' : 's'}`);
+    toast(`${d.count} envio(s) com falha removido(s)`);
     loadQueueStats();
     loadJobs();
   } catch {
-    toast('Could not clear the failed jobs', 'error');
+    toast('Não foi possível limpar as falhas da fila', 'error');
   }
 }
 
@@ -1443,14 +1443,14 @@ async function loadSystemInfo() {
       <div class="text-xs font-medium text-fg-2">${label}</div>
       <div class="mt-1 truncate font-medium tabular-nums">${esc(value)}</div></div>`;
     $('systemStats').innerHTML = [
-      tile('Memory in use', `${d.memory.heapUsed} MB`),
-      tile('Process memory', `${d.memory.rss} MB`),
-      tile('Connections', conn.activeConnections),
-      tile('Runtime', `Node.js ${d.nodeVersion.replace(/^v/, '')}`),
-      tile('Platform', `${d.platform} ${d.arch || ''}`)
+      tile('Memória em uso', `${d.memory.heapUsed} MB`),
+      tile('Memória do processo', `${d.memory.rss} MB`),
+      tile('Conexões', conn.activeConexões),
+      tile('Ambiente de execução', `Node.js ${d.nodeVersion.replace(/^v/, '')}`),
+      tile('Plataforma', `${d.platform} ${d.arch || ''}`)
     ].join('');
   } catch {
-    $('systemStats').innerHTML = '<p class="col-span-full text-fg-3">System information is unavailable.</p>';
+    $('systemStats').innerHTML = '<p class="col-span-full text-fg-3">Informações do sistema indisponíveis.</p>';
   }
 }
 
@@ -1526,7 +1526,7 @@ async function refreshProblemCount() {
     const d = await api('GET', '/api/jobs?limit=100&status=failed,dead_letter');
     const n = (d.jobs || []).length;
     setHTML('jobFilterProblem', n > 0
-      ? `Needs attention <span class="rounded-full bg-bad px-1.5 text-[10px] leading-4 font-semibold text-white">${n > 99 ? '99+' : n}</span>`
+      ? `Com atenção <span class="rounded-full bg-bad px-1.5 text-[10px] leading-4 font-semibold text-white">${n > 99 ? '99+' : n}</span>`
       : 'Com atenção');
     setCount('jobs', n);
   } catch {
@@ -1543,11 +1543,11 @@ function setJobFilter(btn) {
 async function retryJob(id) {
   try {
     await api('POST', `/api/jobs/${encodeURIComponent(id)}/retry`);
-    toast('Job scheduled to print again');
+    toast('Envio agendado para nova impressão');
     loadJobs();
     loadQueueStats();
   } catch {
-    toast('Could not retry the job', 'error');
+    toast('Não foi possível tentar imprimir novamente', 'error');
   }
 }
 
@@ -1589,7 +1589,7 @@ function printerCard(p) {
   const bound = ps.boundPrinterName || p.printerName;
   const target = p.type === 'network' ? `${p.host || ''}:${p.port || 9100}` : (bound || '-');
   const moved = p.type !== 'network' && bound && bound !== p.printerName
-    ? `<div class="text-xs text-fg-3">followed from ${esc(p.printerName)}</div>` : '';
+    ? `<div class="text-xs text-fg-3">renomeada ou movida de ${esc(p.printerName)}</div>` : '';
   // Fall back to lastError. Some failures never produce a plain-language
   // `reason`; a Windows queue that does not exist is the common one, and its
   // explanation lives only in lastError.
@@ -1600,23 +1600,23 @@ function printerCard(p) {
     ? `<div class="callout ${st.tone === 'bad' ? 'callout-bad' : 'callout-warn'}">
         <span class="${st.tone === 'bad' ? 'text-bad' : 'text-warn'}">${icon('alert')}</span>
         <div class="min-w-0 flex-1">
-          <div class="font-medium">Not ready to print</div>
-          <div class="mt-0.5 text-fg-2">${esc(why || 'This printer is not currently usable.')}</div>
+          <div class="font-medium">Não está pronta para imprimir</div>
+          <div class="mt-0.5 text-fg-2">${esc(why || 'Esta impressora não está disponível no momento.')}</div>
         </div>
-        ${ps.healable ? `<button class="btn btn-primary btn-sm self-center" data-action="repairPrinter" data-id="${esc(p.id)}">${icon('wrench')}Fix this</button>` : ''}
+        ${ps.healable ? `<button class="btn btn-primary btn-sm self-center" data-action="repairPrinter" data-id="${esc(p.id)}">${icon('wrench')}Corrigir</button>` : ''}
       </div>`
     : ps.lastError
-      ? `<div class="callout callout-info"><span class="text-fg-3">${icon('info')}</span><div class="min-w-0"><div class="font-medium">Last error</div><div class="mt-0.5 text-fg-2">${esc(ps.lastError)}</div></div></div>`
+      ? `<div class="callout callout-info"><span class="text-fg-3">${icon('info')}</span><div class="min-w-0"><div class="font-medium">Último erro</div><div class="mt-0.5 text-fg-2">${esc(ps.lastError)}</div></div></div>`
       : '';
 
   const capList = [
-    caps.supportsCut && 'Auto-cut',
-    caps.supportsCashDrawer && 'Cash drawer',
-    caps.supportsBarcode && 'Barcode',
-    caps.supportsQRCode && 'QR code',
-    caps.supportsBold && 'Bold',
-    caps.supportsUnderline && 'Underline',
-    caps.supportsImage && 'Image'
+    caps.supportsCut && 'Corte automático',
+    caps.supportsCashDrawer && 'Gaveta de dinheiro',
+    caps.supportsBarcode && 'Código de barras',
+    caps.supportsQRCode && 'Código QR',
+    caps.supportsBold && 'Negrito',
+    caps.supportsUnderline && 'Sublinhado',
+    caps.supportsImage && 'Imagem'
   ].filter(Boolean);
 
   const fact = (k, v) => `<div><dt class="text-xs text-fg-3">${k}</dt><dd class="mt-0.5 font-medium tabular-nums">${v}</dd></div>`;
@@ -1629,8 +1629,8 @@ function printerCard(p) {
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
             <h3 class="font-display text-base font-semibold tracking-tight">${esc(role)}</h3>
-            ${p.isDefault ? '<span class="chip">Default</span>' : ''}
-            ${p.enabled === false ? '<span class="chip bg-bad/10 text-bad">Disabled</span>' : ''}
+            ${p.isDefault ? '<span class="chip">Padrão</span>' : ''}
+            ${p.enabled === false ? '<span class="chip bg-bad/10 text-bad">Desativada</span>' : ''}
           </div>
           <div class="mt-0.5 text-[13px] text-fg-2">${esc(p.name)}</div>
           <div class="mt-1 flex items-center gap-1.5 font-mono text-xs text-fg-3">${icon(p.type === 'network' ? 'wifi' : 'usb', 'size-3')}${esc(target)}</div>
@@ -1641,25 +1641,25 @@ function printerCard(p) {
     </div>
     ${problem ? `<div class="px-5 pb-4">${problem}</div>` : ''}
     <dl class="grid grid-cols-2 gap-4 border-t border-line px-5 py-4 text-[13px] sm:grid-cols-4">
-      ${fact('Printer ID', `<span class="font-mono font-normal">${esc(p.id)}</span>`)}
-      ${fact('Paper', caps.maxWidth ? `${esc(caps.maxWidth)} chars` : '-')}
+      ${fact('ID da impressora', `<span class="font-mono font-normal">${esc(p.id)}</span>`)}
+      ${fact('Papel', caps.maxWidth ? `${esc(caps.maxWidth)} caracteres` : '-')}
       ${fact('Impressos', esc(ps.totalJobsPrinted ?? 0))}
-      ${fact('Last seen', esc(formatAgo(ps.lastSeen)))}
+      ${fact('Última atividade', esc(formatAgo(ps.lastSeen)))}
     </dl>
-    ${failures > 0 ? `<div class="border-t border-line px-5 py-2.5 text-xs text-bad">${failures} failed attempt${failures === 1 ? '' : 's'} in a row</div>` : ''}
+    ${failures > 0 ? `<div class="border-t border-line px-5 py-2.5 text-xs text-bad">${failures} tentativa com falha${failures === 1 ? '' : 's'} consecutiva</div>` : ''}
     <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-raised/30 px-5 py-3">
       <div class="flex flex-wrap gap-1.5">${capList.map((c) => `<span class="chip">${c}</span>`).join('')}</div>
       <div class="flex flex-wrap items-center gap-2">
-        <button class="btn btn-secondary btn-sm" data-action="testPrinter" data-id="${esc(p.id)}">${icon('printer')}Test print</button>
-        <button class="btn btn-secondary btn-sm" data-action="editPrinter" data-id="${esc(p.id)}">${icon('sliders')}Settings</button>
+        <button class="btn btn-secondary btn-sm" data-action="testPrinter" data-id="${esc(p.id)}">${icon('printer')}Imprimir teste</button>
+        <button class="btn btn-secondary btn-sm" data-action="editPrinter" data-id="${esc(p.id)}">${icon('sliders')}Configurações</button>
         <details class="relative" data-menu>
-          <summary class="btn btn-ghost btn-sm btn-icon list-none" aria-label="More actions">${icon('more')}</summary>
+          <summary class="btn btn-ghost btn-sm btn-icon list-none" aria-label="Mais ações">${icon('more')}</summary>
           <div class="menu">
-            ${p.type === 'usb' ? `<button class="menu-item" data-action="diagnosePrinter" data-id="${esc(p.id)}">${icon('pulse')}Details and repair</button>` : ''}
-            ${p.cashDrawer && p.cashDrawer.enabled ? `<button class="menu-item" data-action="openDrawer" data-id="${esc(p.id)}">${icon('drawer')}Open cash drawer</button>` : ''}
-            <button class="menu-item" data-action="reconnectPrinter" data-id="${esc(p.id)}">${icon('plug')}Reconnect</button>
+            ${p.type === 'usb' ? `<button class="menu-item" data-action="diagnosePrinter" data-id="${esc(p.id)}">${icon('pulse')}Detalhes e reparo</button>` : ''}
+            ${p.cashDrawer && p.cashDrawer.enabled ? `<button class="menu-item" data-action="openDrawer" data-id="${esc(p.id)}">${icon('drawer')}Abrir gaveta de dinheiro</button>` : ''}
+            <button class="menu-item" data-action="reconnectPrinter" data-id="${esc(p.id)}">${icon('plug')}Reconectar</button>
             <div class="my-1 h-px bg-line"></div>
-            <button class="menu-item text-bad hover:bg-bad/10 hover:text-bad" data-action="deletePrinter" data-id="${esc(p.id)}">${icon('trash')}Remove printer</button>
+            <button class="menu-item text-bad hover:bg-bad/10 hover:text-bad" data-action="deletePrinter" data-id="${esc(p.id)}">${icon('trash')}Remover impressora</button>
           </div>
         </details>
       </div>
@@ -1678,10 +1678,10 @@ function renderPrinters(printers) {
   const openId = openMenu && openMenu.dataset.id;
 
   if (printers.length === 0) {
-    const action = '<button class="btn btn-primary" data-action="openDiscover">' + icon('search') + 'Detect printers</button>'
-      + '<button class="btn btn-secondary" data-action="openAddPrinter">' + icon('plus') + 'Add manually</button>';
-    setHTML('printerCards', `<div class="card">${emptyState('printer', 'No printers set up yet', 'Plug in your receipt printer and install it in Windows, then let Thermal Bridge find it.', action)}</div>`);
-    setHTML('overviewPrinters', `<li>${emptyState('printer', 'No printers yet', 'Detect printers finds the ones Windows knows about.', '<button class="btn btn-primary btn-sm" data-action="openDiscover">' + icon('search') + 'Detect printers</button>')}</li>`);
+    const action = '<button class="btn btn-primary" data-action="openDiscover">' + icon('search') + 'Detectar impressoras</button>'
+      + '<button class="btn btn-secondary" data-action="openAddPrinter">' + icon('plus') + 'Adicionar manualmente</button>';
+    setHTML('printerCards', `<div class="card">${emptyState('printer', 'Nenhuma impressora configurada', 'Conecte a impressora de recibos e instale-a no Windows. Depois, peça ao Thermal Bridge para encontrá-la.', action)}</div>`);
+    setHTML('overviewPrinters', `<li>${emptyState('printer', 'Nenhuma impressora encontrada', 'A busca encontra as impressoras reconhecidas pelo Windows.', '<button class="btn btn-primary btn-sm" data-action="openDiscover">' + icon('search') + 'Detectar impressoras</button>')}</li>`);
     setHTML('printerSummary', '');
     return;
   }
@@ -1689,7 +1689,7 @@ function renderPrinters(printers) {
   const online = printers.filter((p) => p.state && p.state.status === 'online').length;
   const totalJobs = printers.reduce((sum, p) => sum + ((p.state && p.state.totalJobsPrinted) || 0), 0);
   setHTML('printerSummary', `
-    <span class="badge ${online === printers.length ? 'badge-ok' : 'badge-warn'}">${online} of ${printers.length} ready</span>
+    <span class="badge ${online === printers.length ? 'badge-ok' : 'badge-warn'}">${online} de ${printers.length} prontas</span>
     <span class="badge badge-neutral">${totalJobs} impressos</span>`);
 
   setHTML('printerCards', printers.map(printerCard).join(''));
@@ -1736,8 +1736,8 @@ async function loadRoles() {
     discoverRoles = d.roles || [];
   } catch {
     discoverRoles = [
-      { id: 'receipt', label: 'Receipt', description: 'Customer bills' },
-      { id: 'kitchen', label: 'Kitchen (KOT)', description: 'Order tickets' }
+      { id: 'receipt', label: 'Recibos e contas', description: 'Contas de clientes' },
+      { id: 'kitchen', label: 'Cozinha (KOT)', description: 'Pedidos da cozinha' }
     ];
   }
 }
@@ -1754,7 +1754,7 @@ function roleButtons(dataAttrs, recommended) {
 async function rescanDiscover() {
   const list = $('discoverList');
   const sys = $('discoverSystem');
-  list.innerHTML = loadingRow('Looking for printers in Windows…');
+  list.innerHTML = loadingRow('Procurando impressoras no Windows…');
   sys.innerHTML = '';
 
   try {
@@ -1770,15 +1770,15 @@ async function rescanDiscover() {
     // Thermal Bridge is broken.
     const wmi = host.wmiHealthy === false
       ? `<div class="callout callout-warn"><span class="text-warn">${icon('alert')}</span><div class="min-w-0">
-          <div class="font-medium">Windows management data (WMI) is damaged on this PC</div>
-          <div class="mt-0.5 text-fg-2">Printers are read straight from the Print Spooler instead, so detection and printing still work. Some detail, such as paper-out reporting, is unavailable until Windows is repaired.</div>
-          <div class="mt-2 text-xs text-fg-3">To repair, run this in an Administrator Command Prompt, then restart the PC: <code class="rounded bg-raised px-1.5 py-0.5 font-mono text-fg">winmgmt /salvagerepository</code></div>
+          <div class="font-medium">Os dados de gerenciamento do Windows (WMI) estão danificados neste computador</div>
+          <div class="mt-0.5 text-fg-2">As impressoras são consultadas diretamente no Spooler de Impressão, então a busca e a impressão continuam funcionando. Alguns detalhes, como o aviso de falta de papel, ficam indisponíveis até o Windows ser reparado.</div>
+          <div class="mt-2 text-xs text-fg-3">Para reparar, execute este comando no Prompt de Comando como administrador e reinicie o computador: <code class="rounded bg-raised px-1.5 py-0.5 font-mono text-fg">winmgmt /salvagerepository</code></div>
         </div></div>`
       : '';
 
     const facts = [
-      `${icon('server', 'size-3.5')}Print Spooler <strong class="font-medium ${s.spoolerRunning ? 'text-ok' : 'text-bad'}">${s.spoolerRunning ? 'running' : 'stopped'}</strong>`,
-      `${icon('usb', 'size-3.5')}USB printers attached <strong class="font-medium text-fg">${esc(s.attachedUsbDevices ?? 0)}</strong>${s.livePorts && s.livePorts.length ? ` <span class="font-mono">(${s.livePorts.map(esc).join(', ')})</span>` : ''}`,
+      `${icon('server', 'size-3.5')}Spooler de Impressão <strong class="font-medium ${s.spoolerRunning ? 'text-ok' : 'text-bad'}">${s.spoolerRunning ? 'em execução' : 'parado'}</strong>`,
+      `${icon('usb', 'size-3.5')}Impressoras USB conectadas <strong class="font-medium text-fg">${esc(s.attachedUsbDevices ?? 0)}</strong>${s.livePorts && s.livePorts.length ? ` <span class="font-mono">(${s.livePorts.map(esc).join(', ')})</span>` : ''}`,
       host.osCaption ? `${icon('monitor', 'size-3.5')}${esc(host.osCaption)}` : ''
     ].filter(Boolean).map((f) => `<span class="inline-flex items-center gap-1.5">${f}</span>`).join('');
 
@@ -1786,7 +1786,7 @@ async function rescanDiscover() {
       + `<div class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-fg-2">${facts}</div>`
       // The raw warnings are support detail, not headline news.
       + (s.warnings && s.warnings.length
-        ? `<details class="text-xs text-fg-3"><summary class="cursor-pointer select-none">Technical details</summary>
+        ? `<details class="text-xs text-fg-3"><summary class="cursor-pointer select-none">Detalhes técnicos</summary>
             <div class="mt-2 space-y-1 font-mono">${s.warnings.map(esc).join('<br>')}</div></details>`
         : '');
 
@@ -1794,7 +1794,7 @@ async function rescanDiscover() {
     // freshly imaged machine finds nothing.
     const needsDriver = (d.needsDriver || []).map((dev) => `
       <div class="callout callout-warn"><span class="text-warn">${icon('usb')}</span><div class="min-w-0">
-        <div class="font-medium">Printer connected but not installed</div>
+        <div class="font-medium">Impressora conectada, mas não instalada</div>
         <div class="mt-0.5 text-fg-2">${esc(dev.problem)}</div>
         <div class="mt-1 text-xs text-fg-3">${esc(dev.suggestion)}</div>
         <div class="mt-1 font-mono text-xs text-fg-3">${esc(dev.deviceName)}${dev.portName ? ' · ' + esc(dev.portName) : ''}</div>
@@ -1802,10 +1802,10 @@ async function rescanDiscover() {
 
     if (printers.length === 0) {
       list.innerHTML = needsDriver + `<div class="rounded-xl border border-dashed border-line">${emptyState('printer',
-        'No printers found',
+        'Nenhuma impressora encontrada',
         (d.needsDriver || []).length
-          ? 'Install the driver for the device above, then rescan.'
-          : 'Install the printer in Windows first, then rescan.')}</div>`;
+          ? 'Instale o driver do dispositivo acima e faça uma nova busca.'
+          : 'Instale primeiro a impressora no Windows e faça uma nova busca.')}</div>`;
       return;
     }
 
@@ -1822,27 +1822,27 @@ async function rescanDiscover() {
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="font-medium">${esc(p.name)}</span>
-                ${p.recommended ? '<span class="badge badge-ok">Receipt printer</span>' : ''}
-                ${p.alreadyConfiguredAs ? `<span class="chip">Already set up as ${esc(p.alreadyConfiguredAs)}</span>` : ''}
+                ${p.recommended ? '<span class="badge badge-ok">Impressora de recibos</span>' : ''}
+                ${p.alreadyConfiguredAs ? `<span class="chip">Já configurada como ${esc(p.alreadyConfiguredAs)}</span>` : ''}
               </div>
               <div class="mt-0.5 truncate font-mono text-xs text-fg-3">${esc(target)}</div>
               <div class="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-fg-2">
                 <span class="badge ${st[1]}">${esc(st[0])}</span>
                 ${p.statusReason ? `<span>${esc(p.statusReason)}</span>` : ''}
               </div>
-              <div class="mt-1 text-xs text-fg-3">${esc(cfg.capabilities ? cfg.capabilities.maxWidth : 48)} characters wide · ${esc(p.thermalScore)}% likely a receipt printer</div>
+              <div class="mt-1 text-xs text-fg-3">${esc(cfg.capabilities ? cfg.capabilities.maxWidth : 48)} caracteres de largura · ${esc(p.thermalScore)}% de chance de ser uma impressora de recibos</div>
             </div>
           </div>
         </div>
         <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4">
-          <input class="input h-8 max-w-60 text-xs" id="discoverName-${idx}" placeholder="Name, e.g. Front counter" aria-label="Name for ${esc(p.name)}">
-          <span class="ml-1 text-xs text-fg-3">Use as</span>
+          <input class="input h-8 max-w-60 text-xs" id="discoverName-${idx}" placeholder="Nome, por exemplo: Balcão" aria-label="Nome para ${esc(p.name)}">
+          <span class="ml-1 text-xs text-fg-3">Usar como</span>
           ${roleButtons(`data-action="setupRole" data-windows-name="${esc(p.name)}" data-name-input="discoverName-${idx}"`, p.recommended)}
         </div>
       </div>`;
     }).join('');
   } catch {
-    list.innerHTML = `<div class="callout callout-bad"><span class="text-bad">${icon('alertCircle')}</span><div>Could not search for printers.</div></div>`;
+    list.innerHTML = `<div class="callout callout-bad"><span class="text-bad">${icon('alertCircle')}</span><div>Não foi possível buscar impressoras.</div></div>`;
   }
 }
 
@@ -1858,13 +1858,13 @@ async function scanNetworkForPrinters() {
   const box = $('networkScanResult');
   const btn = $('btnScanNetwork');
   btn.disabled = true;
-  box.innerHTML = loadingRow('Scanning the local network… this takes a few seconds.');
+  box.innerHTML = loadingRow('Buscando impressoras na rede local… isso pode levar alguns segundos.');
 
   try {
     const d = await api('GET', '/api/printers/discover-network');
     const list = d.printers || [];
     if (list.length === 0) {
-      box.innerHTML = `<div class="rounded-xl border border-dashed border-line px-4 py-5 text-[13px] text-fg-3">${esc(d.message || 'Nothing found.')}</div>`;
+      box.innerHTML = `<div class="rounded-xl border border-dashed border-line px-4 py-5 text-[13px] text-fg-3">${esc(d.message || 'Nenhum dispositivo encontrado.')}</div>`;
       return;
     }
     await loadRoles();
@@ -1876,21 +1876,21 @@ async function scanNetworkForPrinters() {
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="font-mono font-medium">${esc(p.host)}:${esc(p.port)}</span>
-                <span class="badge ${p.respondsToEscPos ? 'badge-ok' : 'badge-warn'}">${p.respondsToEscPos ? 'Printer' : 'Unconfirmed'}</span>
+                <span class="badge ${p.respondsToEscPos ? 'badge-ok' : 'badge-warn'}">${p.respondsToEscPos ? 'Impressora' : 'Não confirmada'}</span>
               </div>
               <div class="mt-1 max-w-xl text-xs text-fg-3">${esc(p.note)}</div>
             </div>
           </div>
-          <button class="btn btn-ghost btn-sm" data-action="useNetworkPrinter" data-host="${esc(p.host)}" data-port="${esc(p.port)}">Custom setup${icon('chevron', 'size-3.5')}</button>
+          <button class="btn btn-ghost btn-sm" data-action="useNetworkPrinter" data-host="${esc(p.host)}" data-port="${esc(p.port)}">Configuração manual${icon('chevron', 'size-3.5')}</button>
         </div>
         <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4">
-          <input class="input h-8 max-w-60 text-xs" id="netName-${idx}" placeholder="Name, e.g. Kitchen" aria-label="Name for ${esc(p.host)}">
-          <span class="ml-1 text-xs text-fg-3">Use as</span>
+          <input class="input h-8 max-w-60 text-xs" id="netName-${idx}" placeholder="Nome, por exemplo: Cozinha" aria-label="Nome para ${esc(p.host)}">
+          <span class="ml-1 text-xs text-fg-3">Usar como</span>
           ${roleButtons(`data-action="setupNetworkRole" data-host="${esc(p.host)}" data-port="${esc(p.port)}" data-name-input="netName-${idx}"`, p.respondsToEscPos)}
         </div>
       </div>`).join('');
   } catch (e) {
-    box.innerHTML = `<div class="callout callout-bad"><span class="text-bad">${icon('alertCircle')}</span><div>Scan failed: ${esc((e && e.message) || 'unknown error')}</div></div>`;
+    box.innerHTML = `<div class="callout callout-bad"><span class="text-bad">${icon('alertCircle')}</span><div>Falha na busca: ${esc((e && e.message) || 'erro desconhecido')}</div></div>`;
   } finally {
     btn.disabled = false;
   }
@@ -1908,13 +1908,13 @@ async function setupNetworkAsRole(btn) {
     btn.disabled = true;
     const d = await api('POST', '/api/printers/setup', { role, host, port: Number(btn.dataset.port), name: nameFrom(btn.dataset.nameInput), test: true });
     if (d.success === false || d.error) {
-      toast(d.message || d.error || 'Setup failed', 'error');
+      toast(d.message || d.error || 'Falha na configuração', 'error');
       return;
     }
     toast(d.message, d.ready ? 'success' : 'error');
     loadPrinters();
   } catch {
-    toast('Could not set up the printer', 'error');
+    toast('Não foi possível configurar a impressora', 'error');
   } finally {
     btn.disabled = false;
   }
@@ -1939,9 +1939,9 @@ async function setupAsRole(btn) {
   const existing = (window.__configuredPrinters || []).find((p) => p.id === role);
   if (existing && existing.printerName !== windowsName) {
     const ok = await confirmDialog({
-      title: `Replace the ${role} printer?`,
-      message: `The ${role} printer is currently “${existing.printerName || existing.host}”.\n\nPoint it at “${windowsName}” instead?`,
-      confirmLabel: 'Replace'
+      title: `Substituir a impressora de ${role}?`,
+      message: `A impressora de ${role} está configurada como “${existing.printerName || existing.host}”.\n\nDeseja usar “${windowsName}” no lugar?`,
+      confirmLabel: 'Substituir'
     });
     if (!ok) return;
   }
@@ -1950,7 +1950,7 @@ async function setupAsRole(btn) {
     btn.disabled = true;
     const d = await api('POST', '/api/printers/setup', { role, windowsName, name: nameFrom(btn.dataset.nameInput), test: true });
     if (d.success === false || d.error) {
-      toast(d.message || d.error || 'Setup failed', 'error');
+      toast(d.message || d.error || 'Falha na configuração', 'error');
       return;
     }
     // The service reports honestly when a printer saved but is not usable.
@@ -1958,7 +1958,7 @@ async function setupAsRole(btn) {
     await rescanDiscover();
     loadPrinters();
   } catch {
-    toast('Could not set up the printer', 'error');
+    toast('Não foi possível configurar a impressora', 'error');
   } finally {
     btn.disabled = false;
   }
@@ -1967,11 +1967,11 @@ async function setupAsRole(btn) {
 async function autoSetup() {
   try {
     const d = await api('POST', '/api/printers/auto-setup', { test: true });
-    toast(d.message || 'Setup complete', d.success ? 'success' : 'error');
+    toast(d.message || 'Configuração concluída', d.success ? 'success' : 'error');
     await rescanDiscover();
     loadPrinters();
   } catch {
-    toast('Automatic setup failed', 'error');
+    toast('Falha na configuração automática', 'error');
   }
 }
 
@@ -1980,8 +1980,8 @@ async function autoSetup() {
 async function diagnosePrinter(id) {
   const body = $('diagnoseBody');
   const printer = (window.__configuredPrinters || []).find((p) => p.id === id);
-  $('diagnoseTitle').textContent = printer ? `${ROLE_LABELS[id] || printer.name}: details` : `Details: ${id}`;
-  body.innerHTML = loadingRow('Asking Windows about this printer…');
+  $('diagnoseTitle').textContent = printer ? `${ROLE_LABELS[id] || printer.name}: detalhes` : `Detalhes: ${id}`;
+  body.innerHTML = loadingRow('Consultando esta impressora no Windows:');
   openDialog('diagnoseDialog');
 
   const repairBtn = $('diagnoseRepairBtn');
@@ -1992,8 +1992,8 @@ async function diagnosePrinter(id) {
     const v = d.verdict || {};
     const sig = v.signals || {};
     const plan = d.plan || { actions: [] };
-    const st = PRINTER_STATUS[v.status] || [v.status || 'Unknown', 'badge-neutral'];
-    const yn = (b) => b === null || b === undefined ? '<span class="text-fg-3">n/a</span>' : (b ? 'Yes' : 'No');
+    const st = PRINTER_STATUS[v.status] || [v.status || 'Desconhecido', 'badge-neutral'];
+    const yn = (b) => b === null || b === undefined ? '<span class="text-fg-3">n/a</span>' : (b ? 'Sim' : 'Não');
     const row = (k, val) => `<div class="grid grid-cols-[minmax(0,200px)_1fr] gap-4 px-4 py-2.5"><dt class="text-fg-3">${k}</dt><dd class="min-w-0 [overflow-wrap:anywhere]">${val}</dd></div>`;
 
     body.innerHTML = `
@@ -2002,89 +2002,89 @@ async function diagnosePrinter(id) {
         <span class="text-fg-2">${esc(v.reason || '')}</span>
       </div>
       <dl class="divide-y divide-line rounded-xl border border-line text-[13px]">
-        ${row('Configured name', esc(d.configuredName || '-'))}
-        ${row('Using Windows queue', esc(d.boundName || '-') + (d.found ? '' : ' <span class="badge badge-bad ml-1">not found</span>'))}
-        ${row('Windows port', `<span class="font-mono">${esc(d.windows ? d.windows.portName : '-')}</span>`)}
+        ${row('Nome configurado', esc(d.configuredName || '-'))}
+        ${row('Fila do Windows usada', esc(d.boundName || '-') + (d.found ? '' : ' <span class="badge badge-bad ml-1">não encontrada</span>'))}
+        ${row('Porta do Windows', `<span class="font-mono">${esc(d.windows ? d.windows.portName : '-')}</span>`)}
         ${row('Driver', esc(d.windows ? d.windows.driverName : '-'))}
-        ${row('“Use Printer Offline” set', yn(sig.workOffline))}
-        ${row('Device plugged in', yn(sig.devicePresent))}
-        ${row('Port has a live device', yn(sig.portLive))}
-        ${row('Moved to another USB port', yn(sig.portMigrated) + (sig.suggestedPort ? ` → <span class="font-mono">${esc(sig.suggestedPort)}</span>` : ''))}
-        ${row('Reported faults', sig.hardErrorFlags && sig.hardErrorFlags.length ? esc(sig.hardErrorFlags.join(', ')) : 'None')}
-        ${row('Print Spooler', d.spoolerRunning ? '<span class="text-ok">Running</span>' : '<span class="text-bad">Stopped</span>')}
-        ${row('USB printers attached', esc(d.attachedDevices ?? 0) + (d.livePorts && d.livePorts.length ? ` <span class="font-mono text-fg-3">(${d.livePorts.map(esc).join(', ')})</span>` : ''))}
+        ${row('Opção “Usar impressora offline” ativa', yn(sig.workOffline))}
+        ${row('Dispositivo conectado', yn(sig.devicePresent))}
+        ${row('Há um dispositivo ativo na porta', yn(sig.portLive))}
+        ${row('Movida para outra porta USB', yn(sig.portMigrated) + (sig.suggestedPort ? ` → <span class="font-mono">${esc(sig.suggestedPort)}</span>` : ''))}
+        ${row('Falhas detectadas', sig.hardErrorFlags && sig.hardErrorFlags.length ? esc(sig.hardErrorFlags.join(', ')) : 'Nenhuma')}
+        ${row('Spooler de Impressão', d.spoolerRunning ? '<span class="text-ok">Em execução</span>' : '<span class="text-bad">Parado</span>')}
+        ${row('Impressoras USB conectadas', esc(d.attachedDevices ?? 0) + (d.livePorts && d.livePorts.length ? ` <span class="font-mono text-fg-3">(${d.livePorts.map(esc).join(', ')})</span>` : ''))}
       </dl>
       <div class="mt-5">
-        <div class="section-label mb-2">Available repairs</div>
+        <div class="section-label mb-2">Reparos disponíveis</div>
         ${plan.actions.length
           ? `<ul class="space-y-1.5 text-[13px]">${plan.actions.map((a) => `<li class="flex gap-2">${icon('wrench', 'mt-0.5 size-3.5 shrink-0 text-accent')}<span>${esc(a.why)}</span></li>`).join('')}</ul>`
-          : `<p class="text-[13px] text-fg-3">${esc(plan.manualHint || 'Nothing needs repairing.')}</p>`}
+          : `<p class="text-[13px] text-fg-3">${esc(plan.manualHint || 'Nenhum reparo necessário.')}</p>`}
       </div>`;
     repairBtn.disabled = plan.actions.length === 0;
   } catch {
-    body.innerHTML = `<div class="callout callout-bad"><span class="text-bad">${icon('alertCircle')}</span><div>Could not run diagnostics.</div></div>`;
+    body.innerHTML = `<div class="callout callout-bad"><span class="text-bad">${icon('alertCircle')}</span><div>Não foi possível executar o diagnóstico.</div></div>`;
   }
 }
 
 async function repairPrinter(id, fromDialog) {
   try {
     const d = await api('POST', `/api/printers/${encodeURIComponent(id)}/repair`, {});
-    toast(d.message || 'Repair finished', d.success ? 'success' : 'error');
+    toast(d.message || 'Reparo concluído', d.success ? 'success' : 'error');
     loadPrinters();
     if (fromDialog) setTimeout(() => diagnosePrinter(id), 600);
   } catch {
-    toast('Repair failed', 'error');
+    toast('Falha no reparo', 'error');
   }
 }
 
 async function testPrinter(id) {
   try {
     await api('POST', `/api/printers/${encodeURIComponent(id)}/test`, {});
-    toast('Test print sent to ' + (ROLE_LABELS[id] || id).toLowerCase());
+    toast('Teste de impressão enviado para ' + (ROLE_LABELS[id] || id).toLowerCase());
     setTimeout(loadJobs, 1500);
   } catch {
-    toast('Test print failed', 'error');
+    toast('Falha no teste de impressão', 'error');
   }
 }
 
 async function reconnectPrinter(id) {
   try {
     await api('POST', `/api/printers/${encodeURIComponent(id)}/reconnect`, {});
-    toast('Reconnecting ' + id + '…', 'info');
+    toast('Reconectando ' + id + '…', 'info');
     setTimeout(loadPrinters, 2000);
   } catch {
-    toast('Reconnect failed', 'error');
+    toast('Falha ao reconectar', 'error');
   }
 }
 
 async function deletePrinter(id) {
   const ok = await confirmDialog({
-    title: `Remove the “${id}” printer?`,
-    message: 'Its settings are deleted. Jobs the POS sends to this printer ID will fail until a printer is set up for it again.',
-    confirmLabel: 'Remove printer',
+    title: `Remover a impressora “${id}”?`,
+    message: 'As configurações serão excluídas. Os envios do PDV para este ID falharão até que uma impressora seja configurada novamente.',
+    confirmLabel: 'Remover impressora',
     danger: true
   });
   if (!ok) return;
   try {
     const d = await api('DELETE', `/api/config/printers/${encodeURIComponent(id)}`);
     if (d.success === false) {
-      toast(d.message || d.error || 'Could not remove the printer', 'error');
+      toast(d.message || d.error || 'Não foi possível remover a impressora', 'error');
       return;
     }
-    toast(d.message || 'Printer removed');
+    toast(d.message || 'Impressora removida');
     loadPrinters();
     loadHealth();
   } catch (e) {
-    toast('Could not remove the printer: ' + (e.message || ''), 'error');
+    toast('Não foi possível remover a impressora: ' + (e.message || ''), 'error');
   }
 }
 
 async function openDrawer(id) {
   try {
     const d = await api('POST', `/api/printers/${encodeURIComponent(id)}/cash-drawer`, {});
-    toast(d.message || (d.success ? 'Drawer opened' : 'Drawer did not open'), d.success ? 'success' : 'error');
+    toast(d.message || (d.success ? 'Gaveta aberta' : 'A gaveta não abriu'), d.success ? 'success' : 'error');
   } catch {
-    toast('Could not open the cash drawer', 'error');
+    toast('Não foi possível abrir a gaveta de dinheiro', 'error');
   }
 }
 
@@ -2104,10 +2104,10 @@ async function loadConfig() {
     const note = $('activePortNote');
     if (active && active !== configData.server.port) {
       note.className = 'hint text-warn';
-      note.textContent = `Port ${configData.server.port} was busy, so Thermal Bridge is listening on ${active}. Changes take effect after a restart.`;
+      note.textContent = `A porta ${configData.server.port} estava ocupada; o Thermal Bridge está usando a porta ${active}. As alterações entram em vigor após reiniciar.`;
     } else {
       note.className = 'hint';
-      note.textContent = `Listening on port ${active || configData.server.port}. Changes take effect after a restart.`;
+      note.textContent = `Usando a porta ${active || configData.server.port}. As alterações entram em vigor após reiniciar.`;
     }
 
     $('cfgOrigins').value = (configData.security.allowedOrigins || []).join(', ');
@@ -2122,10 +2122,10 @@ async function saveServerConfig() {
       host: $('cfgHost').value,
       port: parseInt($('cfgPort').value) || 9100
     });
-    if (d.success) toast(d.message || 'Server settings saved');
-    else toast(d.message || d.error || 'Could not save', 'error');
+    if (d.success) toast(d.message || 'Configurações do servidor salvas');
+    else toast(d.message || d.error || 'Não foi possível salvar', 'error');
   } catch {
-    toast('Could not save', 'error');
+    toast('Não foi possível salvar', 'error');
   }
 }
 
@@ -2141,14 +2141,14 @@ async function saveSecurityConfig() {
     if (key) body.apiKey = key;
     const d = await api('PUT', '/api/config/security', body);
     if (d.success) {
-      toast(d.message || 'Security settings saved');
+      toast(d.message || 'Configurações de segurança salvas');
       if (d.security && d.security.apiKey) __API_KEY = d.security.apiKey;
       loadOrigins();
     } else {
-      toast(d.message || d.error || 'Could not save', 'error');
+      toast(d.message || d.error || 'Não foi possível salvar', 'error');
     }
   } catch {
-    toast('Could not save', 'error');
+    toast('Não foi possível salvar', 'error');
   }
 }
 
@@ -2164,13 +2164,13 @@ async function loadSystemPrinters() {
     const recommended = found.filter((p) => p.recommended);
     const others = found.filter((p) => !p.recommended);
     const optionFor = (p) => {
-      const st = p.status === 'online' ? 'Ready' : p.status === 'offline' ? 'Not connected' : p.status;
+      const st = p.status === 'online' ? 'Pronta' : p.status === 'offline' ? 'Desconectada' : p.status;
       return `<option value="${esc(p.name)}">${esc(p.name)} (${esc(st)})</option>`;
     };
     $('pPrinterName').innerHTML =
-      '<option value="">Choose a printer…</option>'
-      + (recommended.length ? `<optgroup label="Receipt printers">${recommended.map(optionFor).join('')}</optgroup>` : '')
-      + (others.length ? `<optgroup label="Other printers">${others.map(optionFor).join('')}</optgroup>` : '');
+      '<option value="">Escolha uma impressora…</option>'
+      + (recommended.length ? `<optgroup label="Impressora de reciboss">${recommended.map(optionFor).join('')}</optgroup>` : '')
+      + (others.length ? `<optgroup label="Outras impressoras">${others.map(optionFor).join('')}</optgroup>` : '');
   } catch { /* the select keeps its placeholder */ }
 }
 
@@ -2197,14 +2197,14 @@ function syncRoleField() {
   idInput.hidden = !custom;
   if (!custom) idInput.value = role;
   $('pIdHint').textContent = custom
-    ? 'Lowercase letters, numbers, hyphens or underscores. The POS must send jobs to exactly this ID.'
-    : 'This is the ID the POS sends jobs to. Picking a role sets it for you.';
+    ? 'Use letras minúsculas, números, hífens ou sublinhados. O PDV deve enviar os trabalhos exatamente para este ID.'
+    : 'Este é o ID usado pelo PDV para enviar trabalhos. Escolher uma função define esse valor automaticamente.';
 
   // Only prefill the name while it is untouched, so "Front counter" typed by
   // the operator is not overwritten by changing the role.
   const nameInput = $('pName');
   if (!custom && !nameInput.dataset.touched) {
-    const labels = { receipt: 'Receipt Printer', kitchen: 'Kitchen Printer', bar: 'Bar Printer', label: 'Label Printer' };
+    const labels = { receipt: 'Impressora de recibos', kitchen: 'Impressora da cozinha', bar: 'Impressora do bar', label: 'Impressora de etiquetas' };
     nameInput.value = labels[role] || '';
   }
 }
@@ -2235,9 +2235,9 @@ async function testConnection() {
     // A rejected address comes back as a 400 carrying the same {reason, fix}
     // shape as a failed connection, so both render the same way.
     const d = await api('POST', '/api/printers/test-connection', { host, port });
-    show(d.ok ? 'ok' : 'bad', d.reason || 'The test did not return a result', d.fix);
+    show(d.ok ? 'ok' : 'bad', d.reason || 'O teste não retornou um resultado', d.fix);
   } catch (e) {
-    show('bad', 'Could not reach Thermal Bridge to run the test', (e && e.message) || '');
+    show('bad', 'Não foi possível acessar o Thermal Bridge para executar o teste', (e && e.message) || '');
   } finally {
     btn.disabled = false;
   }
@@ -2280,15 +2280,15 @@ function readDrawerFromForm() {
 async function testDrawerPulse() {
   const id = $('editPrinterId').value || $('pId').value.trim();
   if (!id || !$('editPrinterId').value) {
-    toast('Save the printer first, then test the drawer', 'warn');
+    toast('Salve a impressora antes de testar a gaveta', 'warn');
     return;
   }
   const cd = readDrawerFromForm();
   try {
     const d = await api('POST', `/api/printers/${encodeURIComponent(id)}/cash-drawer`, { pin: cd.pin, onTimeMs: cd.onTimeMs, offTimeMs: cd.offTimeMs });
-    toast(d.message || (d.success ? 'Drawer pulsed' : 'Drawer did not respond'), d.success ? 'success' : 'error');
+    toast(d.message || (d.success ? 'Gaveta acionada' : 'A gaveta não respondeu'), d.success ? 'success' : 'error');
   } catch {
-    toast('Could not reach the printer to test the drawer', 'error');
+    toast('Não foi possível acessar a impressora para testar a gaveta', 'error');
   }
 }
 
@@ -2303,8 +2303,8 @@ function setCapabilities(caps) {
 }
 
 function openAddPrinter() {
-  $('modalTitle').textContent = 'Add printer';
-  $('modalSubtitle').textContent = 'Detect printers is quicker for most setups.';
+  $('modalTitle').textContent = 'Adicionar impressora';
+  $('modalSubtitle').textContent = 'Na maioria dos casos, detectar a impressora é mais rápido.';
   $('editPrinterId').value = '';
   $('pId').value = '';
   $('pId').disabled = false;
@@ -2333,9 +2333,9 @@ async function editPrinter(id) {
   const p = (cfg.printers || []).find((x) => x.id === id);
   if (!p) return;
 
-  const roleName = { receipt: 'Receipt', kitchen: 'Kitchen (KOT)', bar: 'Bar', label: 'Label' }[p.id];
+  const roleName = { receipt: 'Recibos', kitchen: 'Cozinha (KOT)', bar: 'Bar', label: 'Etiquetas' }[p.id];
   $('modalTitle').textContent = roleName ? `${roleName} printer` : p.name;
-  $('modalSubtitle').textContent = 'Changes apply as soon as you save.';
+  $('modalSubtitle').textContent = 'As alterações entram em vigor assim que você salvar.';
   $('editPrinterId').value = id;
   $('pId').value = p.id;
   $('pId').disabled = true;
@@ -2345,7 +2345,7 @@ async function editPrinter(id) {
   $('pRole').value = knownRole ? p.id : '__custom';
   $('pRole').disabled = true;
   $('pId').hidden = knownRole;
-  $('pIdHint').textContent = `The POS sends jobs to “${p.id}”. This cannot be changed after the printer is created.`;
+  $('pIdHint').textContent = `O PDV envia trabalhos para “${p.id}”. Isso não pode ser alterado depois que a impressora for criada.`;
   $('pName').dataset.touched = '1';
   $('pName').value = p.name;
   setPrinterType(p.type);
@@ -2361,7 +2361,7 @@ async function editPrinter(id) {
   loadSystemPrinters().then(() => {
     const sel = $('pPrinterName');
     if (p.printerName && ![...sel.options].some((o) => o.value === p.printerName)) {
-      sel.insertAdjacentHTML('beforeend', `<option value="${esc(p.printerName)}">${esc(p.printerName)} (not found)</option>`);
+      sel.insertAdjacentHTML('beforeend', `<option value="${esc(p.printerName)}">${esc(p.printerName)} (não encontrada)</option>`);
     }
     sel.value = p.printerName || '';
   });
@@ -2402,15 +2402,15 @@ async function savePrinter() {
   }
 
   if (!body.id || !body.name) {
-    toast('A printer ID and a name are required', 'error');
+    toast('O ID e o nome da impressora são obrigatórios', 'error');
     return;
   }
   if (!/^[a-zA-Z0-9_-]+$/.test(body.id)) {
-    toast('The printer ID can only contain letters, numbers, hyphens and underscores', 'error');
+    toast('O ID aceita apenas letras, números, hífens e sublinhados', 'error');
     return;
   }
   if (type === 'usb' && !body.printerName) {
-    toast('Choose which Windows printer to use', 'error');
+    toast('Escolha qual impressora do Windows usar', 'error');
     return;
   }
 
@@ -2419,26 +2419,26 @@ async function savePrinter() {
   // copy only exists to answer faster.
   if (type === 'network') {
     if (!body.host) {
-      toast('A network printer needs an IP address. It is on the printer\'s self-test page', 'error');
+      toast('Uma impressora de rede precisa de um endereço IP. Consulte a página de autoteste da impressora', 'error');
       return;
     }
     if (/^https?:\/\//i.test(body.host)) {
-      toast('Enter just the IP address, not a URL', 'error');
+      toast('Digite somente o endereço IP, sem URL', 'error');
       return;
     }
     const quad = body.host.split('.');
     if (/^[0-9.]+$/.test(body.host) && (quad.length !== 4 || quad.some((n) => n === '' || Number(n) > 255))) {
-      toast(`“${body.host}” is not a valid IP address. It needs four numbers from 0 to 255, like 192.168.1.100`, 'error');
+      toast(`“${body.host}” não é um endereço IP válido. Ele deve ter quatro números de 0 a 255, como 192.168.1.100`, 'error');
       return;
     }
     if (body.port < 1024 || body.port > 65535) {
-      toast('The port must be between 1024 and 65535. Raw ESC/POS printing is almost always 9100', 'error');
+      toast('A porta deve estar entre 1024 e 65535. A impressão ESC/POS direta quase sempre usa a porta 9100', 'error');
       return;
     }
     if (body.port !== 9100) {
       // Allowed, but worth saying: a wrong port is the second most common LAN
       // printer mistake after a wrong IP.
-      toast(`Saving with port ${body.port}. Most network receipt printers use 9100.`, 'warn');
+      toast(`Salvando na porta ${body.port}. A maioria das impressoras de recibos em rede usa a porta 9100.`, 'warn');
     }
   }
 
@@ -2447,16 +2447,16 @@ async function savePrinter() {
       ? await api('PUT', `/api/config/printers/${encodeURIComponent(editId)}`, body)
       : await api('POST', '/api/config/printers', body);
     if (d.success === false) {
-      toast(d.message || d.error || (editId ? 'Update failed' : 'Could not add the printer'), 'error');
+      toast(d.message || d.error || (editId ? 'Falha ao atualizar' : 'Não foi possível adicionar a impressora'), 'error');
       return;
     }
-    toast(d.message || (editId ? 'Printer updated' : 'Printer added'));
+    toast(d.message || (editId ? 'Impressora atualizada' : 'Impressora adicionada'));
     closeDialog('printerDialog');
     loadPrinters();
     loadConfig();
     loadHealth();
   } catch (e) {
-    toast('Could not save the printer: ' + (e.message || ''), 'error');
+    toast('Não foi possível salvar a impressora: ' + (e.message || ''), 'error');
   }
 }
 
@@ -2467,68 +2467,68 @@ async function loadBackup() {
   try {
     const s = await api('GET', '/api/backup/status');
     const last = s.lastRun;
-    const result = s.running ? 'Running…' : (last ? last.status : 'No runs yet');
+    const result = s.running ? 'Em execução…' : (last ? ({success: 'Concluído', error: 'Falha', running: 'Em execução'})[last.status] || last.status : 'Nenhuma execução');
     const tone = /^success/.test(result) ? 'ok' : result === 'error' ? 'bad' : /^Run/.test(result) ? 'info' : '';
     $('backupStats').innerHTML = [
-      statTile('POS reachable at', `<span class="text-sm">${esc(s.posLanUrl || s.posBaseUrl || '-')}</span>`, '', 'globe'),
-      statTile('POS connection', s.lastPollOk ? 'OK' : 'Down', '', 'plug', s.lastPollOk ? 'ok' : 'bad'),
-      statTile('Last result', `<span class="text-base">${esc(result)}</span>`, '', 'clock', tone),
-      statTile('Last backup size', last ? esc(fmtBytes(last.totalBytes)) : '-', '', 'database')
+      statTile('PDV acessível em', `<span class="text-sm">${esc(s.posLanUrl || s.posBaseUrl || '-')}</span>`, '', 'globe'),
+      statTile('Conexão com o PDV', s.lastPollOk ? 'Conectado' : 'Sem conexão', '', 'plug', s.lastPollOk ? 'ok' : 'bad'),
+      statTile('Último resultado', `<span class="text-base">${esc(result)}</span>`, '', 'clock', tone),
+      statTile('Tamanho do último backup', last ? esc(fmtBytes(last.totalBytes)) : '-', '', 'database')
     ].join('');
     if (last && last.message) $('backupHint').textContent = last.message;
   } catch {
-    $('backupStats').innerHTML = '<p class="col-span-full text-fg-3">Backup is unavailable.</p>';
+    $('backupStats').innerHTML = '<p class="col-span-full text-fg-3">Backup indisponível.</p>';
   }
 
   try {
     const d = await api('GET', '/api/backup/list');
     const paths = d.paths || [];
     if (!paths.length) {
-      $('backupList').innerHTML = emptyState('database', 'No backup folders yet', 'Add them in the POS under Server Management.');
+      $('backupList').innerHTML = emptyState('database', 'Nenhuma pasta de backup', 'Configure as pastas no PDV, em Gerenciamento do servidor.');
       return;
     }
     $('backupList').innerHTML = paths.map((p) => `
       <div class="mb-6 last:mb-0">
-        <div class="mb-2 flex flex-wrap items-baseline gap-2"><span class="font-mono text-[13px] font-medium">${esc(p.path)}</span><span class="text-xs text-fg-3">${p.files.length} file${p.files.length === 1 ? '' : 's'}</span></div>
-        ${p.files.length ? `<div class="overflow-hidden rounded-xl border border-line"><table class="tbl"><thead><tr><th>File</th><th>Size</th><th>Created</th><th></th></tr></thead><tbody>${
+        <div class="mb-2 flex flex-wrap items-baseline gap-2"><span class="font-mono text-[13px] font-medium">${esc(p.path)}</span><span class="text-xs text-fg-3">${p.files.length} arquivo(s)</span></div>
+        ${p.files.length ? `<div class="overflow-hidden rounded-xl border border-line"><table class="tbl"><thead><tr><th>Arquivo</th><th>Tamanho</th><th>Criado em</th><th></th></tr></thead><tbody>${
           p.files.map((f) => `<tr>
             <td class="font-mono text-xs">${esc(f.name)}</td>
             <td class="tabular-nums">${fmtBytes(f.sizeBytes)}</td>
             <td class="text-fg-2">${esc(new Date(f.mtime).toLocaleString())}</td>
-            <td class="text-right"><button class="btn btn-danger btn-sm" data-restore-path="${esc(p.path)}" data-restore-file="${esc(f.name)}">Restore</button></td>
+            <td class="text-right"><button class="btn btn-danger btn-sm" data-restore-path="${esc(p.path)}" data-restore-file="${esc(f.name)}">Restaurar</button></td>
           </tr>`).join('')
-        }</tbody></table></div>` : '<p class="text-[13px] text-fg-3">No backups in this folder yet.</p>'}
+        }</tbody></table></div>` : '<p class="text-[13px] text-fg-3">Ainda não há backups nesta pasta.</p>'}
       </div>`).join('');
   } catch {
-    $('backupList').innerHTML = '<p class="text-fg-3">Could not list backups.</p>';
+    $('backupList').innerHTML = '<p class="text-fg-3">Não foi possível listar os backups.</p>';
   }
 }
 
 async function runBackupNow() {
   try {
     const d = await api('POST', '/api/backup/run');
-    toast(d.message || 'Backup started');
+    toast(d.message || 'Backup iniciado');
     setTimeout(loadBackup, 3000);
   } catch (e) {
-    toast('Could not start the backup: ' + (e.message || ''), 'error');
+    toast('Não foi possível iniciar o backup: ' + (e.message || ''), 'error');
   }
 }
 
 async function restoreBackup(dir, file) {
   const ok = await confirmDialog({
-    title: 'Restore this backup?',
-    message: `${file}\n\nThis replaces the current POS data and cannot be undone.`,
-    confirmLabel: 'Restore',
+    title: 'Restaurar este backup?',
+    message: `${file}\n\nIsso substituirá os dados atuais do PDV e não poderá ser desfeito.`,
+    confirmLabel: 'Restaurar',
     danger: true
   });
   if (!ok) return;
-  toast('Restoring… this may take a moment', 'info');
+  toast('Restaurando… isso pode levar alguns instantes', 'info');
   try {
     const d = await api('POST', '/api/backup/restore', { path: dir, file });
-    if (d.success) toast(d.message || 'Database restored');
-    else toast(d.message || d.error || 'Restore failed', 'error');
+    if (d.success) toast(d.message || 'Banco de dados restaurado');
+    else toast(d.message || d.error || 'Falha ao restaurar', 'error');
   } catch (e) {
-    toast('Restore failed: ' + (e.message || ''), 'error');
+    toast('Falha ao restaurar: ' + (e.message || ''), 'error');
   }
 }
 
@@ -2537,7 +2537,7 @@ async function restoreBackup(dir, file) {
 const ACTIONS = {
   openAddPrinter, savePrinter, loadJobs, toggleQueue, clearFailedJobs,
   saveServerConfig, saveSecurityConfig, runBackupNow,
-  refreshPrinters: () => { loadPrinters(); toast('Printers refreshed', 'info'); },
+  refreshPrinters: () => { loadPrinters(); toast('Impressoras atualizadas', 'info'); },
   openDiscover, rescanDiscover, autoSetup, scanNetwork: scanNetworkForPrinters,
   printTestPage, checkForUpdates,
   importLegacy, dismissLegacy, cycleTheme, testConnection, testDrawerPulse,
@@ -2662,8 +2662,8 @@ function setLiveIndicator(on) {
   __liveConnected = on;
   $('liveDot').className = `relative inline-flex size-2 rounded-full ${on ? 'bg-ok' : 'bg-fg-3'}`;
   $('livePing').className = `absolute inline-flex size-full rounded-full ${on ? 'bg-ok/60 motion-safe:animate-ping' : 'bg-fg-3'}`;
-  $('liveText').textContent = on ? 'Live' : 'Reconnecting…';
-  $('liveLabel').title = on ? 'Updates arrive instantly' : 'Reconnecting… updates may lag';
+  $('liveText').textContent = on ? 'Ativo' : 'Reconectando…';
+  $('liveLabel').title = on ? 'Atualizações em tempo real' : 'Reconectando… as atualizações podem demorar';
 }
 
 function startLiveUpdates() {

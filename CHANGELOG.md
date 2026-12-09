@@ -1,5 +1,10 @@
 # Changelog
 
+## v3.0.7 — Dashboard em português
+
+- Traduz as telas, estados vazios, mensagens e diálogos do dashboard para português brasileiro.
+- Mantém o dashboard compilado sincronizado com o arquivo fonte.
+
 ## v3.0.6 — Chave de API obrigatória para a cozinha
 
 - Remove a exceção sem chave para `cozinha.dominai.cloud`; pedidos e consulta de status voltam a exigir `X-API-Key`.
