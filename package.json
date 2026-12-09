@@ -1,6 +1,6 @@
 {
   "name": "thermal-bridge",
-  "version": "3.0.5",
+  "version": "3.0.6",
   "description": "Thermal Bridge by Tem Ali: silent receipt printing for web apps. A local service that prints ESC/POS to USB and network thermal printers.",
   "homepage": "https://github.com/MasterA10/tem-ali-printer",
   "repository": {

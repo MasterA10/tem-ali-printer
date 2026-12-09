@@ -353,10 +353,6 @@
                   <input class="input font-mono" type="text" id="cfgOrigins" placeholder="https://pos.example.com, https://*.example.com" spellcheck="false">
                   <p class="hint">Separado por vírgula. Curingas como https://*.example.com funcionam. Evite “*” sozinho. A página Sites gere um por vez.</p>
                 </div>
-                <label class="sm:col-span-2 flex cursor-pointer items-start gap-3 rounded-lg border border-line px-4 py-3 hover:bg-hover/60">
-                  <input type="checkbox" class="check mt-0.5" id="cfgKitchenKeyless">
-                  <span><span class="block font-medium">Permitir pedidos da cozinha sem chave</span><span class="block text-xs text-fg-3">Ativado por padrão para https://cozinha.dominai.cloud: enviar pedidos e consultar o status da impressora da cozinha. As demais funções da API continuam exigindo chave.</span></span>
-                </label>
               </div>
             </section>
           </div>
@@ -2117,7 +2113,6 @@ async function loadConfig() {
     $('cfgOrigins').value = (configData.security.allowedOrigins || []).join(', ');
     $('cfgRateLimit').value = configData.security.rateLimitPerMinute || '';
     $('cfgApiKey').value = configData.security.apiKey || '';
-    $('cfgKitchenKeyless').checked = configData.security.allowKitchenKeylessPrinting === true;
   } catch { /* the banner already says the service is unreachable */ }
 }
 
@@ -2137,15 +2132,9 @@ async function saveServerConfig() {
 async function saveSecurityConfig() {
   try {
     const origins = $('cfgOrigins').value.split(',').map((s) => s.trim()).filter(Boolean);
-    const kitchenKeyless = $('cfgKitchenKeyless').checked;
-    const kitchenOrigin = 'https://cozinha.dominai.cloud';
-    if (kitchenKeyless && !origins.some((origin) => origin.toLowerCase() === kitchenOrigin)) {
-      origins.push(kitchenOrigin);
-    }
     const body = {
       allowedOrigins: origins,
-      rateLimitPerMinute: parseInt($('cfgRateLimit').value) || 120,
-      allowKitchenKeylessPrinting: kitchenKeyless
+      rateLimitPerMinute: parseInt($('cfgRateLimit').value) || 120
     };
     const key = $('cfgApiKey').value.trim();
     body.enableApiKey = !!key;

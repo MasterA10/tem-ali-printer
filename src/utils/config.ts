@@ -183,10 +183,6 @@ const SecurityConfigSchema = z.object({
   rateLimitPerMinute: z.number().min(1).max(1000).default(60),
   enableApiKey: z.boolean().default(true),
   apiKey: z.string().optional(),
-  // When explicitly approved, the Tem Ali kitchen site may submit print jobs
-  // from its exact HTTPS origin without the shared API key. All other routes
-  // and origins continue to require the key.
-  allowKitchenKeylessPrinting: z.boolean().default(true),
   maxPayloadSize: z.number().min(1024).max(10 * 1024 * 1024).default(1024 * 1024), // 1MB default, 10MB max
   allowPrivateNetwork: z.boolean().default(true)
 });
@@ -451,12 +447,11 @@ export class ConfigManager {
       this.pendingPosOriginSave = true;
     }
 
-    // The Tem Ali kitchen is an approved first-party print origin by default.
-    // Keep the explicit blocked-origin choice authoritative, but migrate older
-    // installs so CORS and the scoped keyless print permission work immediately.
+    // The Tem Ali kitchen is an approved first-party browser origin by default.
+    // Keep the explicit blocked-origin choice authoritative. This only grants
+    // CORS access; API-key authentication remains required for every request.
     const kitchenOrigin = 'https://cozinha.dominai.cloud';
     if (
-      config.security.allowKitchenKeylessPrinting &&
       !config.security.allowedOrigins.includes(kitchenOrigin) &&
       !(config.security.blockedOrigins ?? []).includes(kitchenOrigin)
     ) {

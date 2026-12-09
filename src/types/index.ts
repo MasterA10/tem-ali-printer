@@ -637,7 +637,6 @@ export interface SecurityConfig {
   rateLimitPerMinute: number;
   enableApiKey: boolean;
   apiKey?: string;
-  allowKitchenKeylessPrinting?: boolean;
   maxPayloadSize: number;
   /**
    * Allow browsers on the same private network (10.x, 172.16–31.x, 192.168.x)

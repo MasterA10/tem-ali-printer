@@ -1,5 +1,10 @@
 # Changelog
 
+## v3.0.6 — Chave de API obrigatória para a cozinha
+
+- Remove a exceção sem chave para `cozinha.dominai.cloud`; pedidos e consulta de status voltam a exigir `X-API-Key`.
+- Mantém o domínio na lista CORS para permitir chamadas do navegador quando a chave for enviada.
+
 ## v3.0.5 — Cozinha autorizada por padrão
 
 - Ativa por padrão a impressão sem chave para `https://cozinha.dominai.cloud` em instalações novas e existentes.

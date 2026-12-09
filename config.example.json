@@ -16,7 +16,6 @@
     ],
     "rateLimitPerMinute": 120,
     "enableApiKey": true,
-    "allowKitchenKeylessPrinting": true,
     "maxPayloadSize": 1048576
   },
   "queue": {
